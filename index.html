@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8"><title>Babaha Kebab</title>
+<meta name="claude:search" content="Aplikasi pemesanan online Babaha Kebab untuk ponsel: pilih kebab, paket, burger, atur pedas dan extra, checkout delivery atau takeaway, lacak pesanan, dan dashboard admin sederhana. Tampilan gelap dengan aksen merah dan kuning.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
 <style>
@@ -43,10 +44,17 @@ table{width:100%;border-collapse:collapse}td{padding:4px 0;vertical-align:top}td
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 const SB_URL='https://mmulatsmhgiyphezszqc.supabase.co',SB_KEY='sb_publishable_8IxjWq6G-H9ol0NkkxbTUA_SKcKavQ_';
-const CATS=['Paket Hemat','Kebab','Burger','Hotdog','Maryam','Minuman'],COL={'Paket Hemat':'#b3261e','Kebab':'#c2410c','Burger':'#92400e','Hotdog':'#9a3412','Maryam':'#7c2d12','Minuman':'#1e3a5f'};
+const K='bb-demo-1',CATS=['Paket Hemat','Kebab','Burger','Hotdog','Maryam','Minuman'],COL={'Paket Hemat':'#b3261e','Kebab':'#c2410c','Burger':'#92400e','Hotdog':'#9a3412','Maryam':'#7c2d12','Minuman':'#1e3a5f'};
 const EX=[['Extra Beef',5000],['Extra Mozzarella',5000],['Extra Egg',5000],['Extra Cheese',4000]],SP=['Tidak pedas','Sedang','Pedas','Extra pedas'];
 const ST=['Menunggu konfirmasi','Pesanan dikonfirmasi','Sedang diproses','Sedang disiapkan','Siap diambil','Sedang diantar','Pesanan selesai','Pesanan dibatalkan'];
 const R=n=>'Rp'+Math.round(n).toLocaleString('id-ID'),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function seed(){let i=0;const a=(c,n,p,d,s)=>({id:++i,c,n:(c=='Kebab'||c=='Burger'||c=='Hotdog'||c=='Maryam'?c+' ':'')+n,p,d,s:s?1:0,on:1,out:0});
+return[a('Paket Hemat','Paket Fun Family',54000,'Paket hemat untuk berempat.'),a('Paket Hemat','Paket Ramean Ber4',54000,'Ramean berempat, puas semua.'),a('Paket Hemat','Paket Mix Match',44000,'Campur menu favoritmu.'),
+a('Kebab','Reguler',15000,'Klasik dengan daging dan sayur.',1),a('Kebab','Cheese Mayo',16000,'Keju dan mayo yang creamy.',1),a('Kebab','Spicy Lava',16000,'Saus lava pedas menyala.',1),a('Kebab','Black Pepper',16000,'Saus black pepper gurih.',1),a('Kebab','Bolognese',16000,'Saus bolognese kaya rasa.',1),a('Kebab','Small',12000,'Ukuran kecil, harga bersahabat.',1),a('Kebab','Chocoreo',16000,'Cokelat dan oreo manis.'),a('Kebab','Calm Berry',16000,'Berry manis yang menenangkan.'),a('Kebab','Full Mozarella',22000,'Mozarella melimpah.',1),a('Kebab','Meat Lovers',22000,'Isi daging paling penuh.',1),a('Kebab','Triple Cheese Kebab',22000,'Tiga lapis keju.',1),
+a('Burger','Reguler',18000,'Contoh harga, ubah di admin.',1),a('Burger','Cheese Mayo',20000,'Contoh harga, ubah di admin.',1),a('Burger','Cheese Beef',22000,'Contoh harga, ubah di admin.',1),a('Burger','Double Beef',26000,'Contoh harga, ubah di admin.',1),a('Burger','Meat Lovers',28000,'Contoh harga, ubah di admin.',1),a('Burger','Triple Cheese',28000,'Contoh harga, ubah di admin.',1),
+a('Hotdog','Ori',12000,'Contoh harga, ubah di admin.'),a('Hotdog','Keju',14000,'Contoh harga, ubah di admin.'),
+a('Maryam','Ori',10000,'Roti maryam original.'),a('Maryam','Cokelat',11000,'Maryam isi cokelat.'),a('Maryam','Keju',11000,'Maryam isi keju.'),
+a('Minuman','Es Teh',5000,'Contoh harga, ubah di admin.'),a('Minuman','Kopi',8000,'Contoh harga, ubah di admin.')]}
 const sb=supabase.createClient(SB_URL,SB_KEY);
 let D={orders:[],open:true,fee:5000,disc:0,P:[]};
 const mapO=r=>({no:r.order_no,at:r.created_at,items:r.items,sub:r.subtotal,disc:r.discount,fee:r.fee,total:r.total,c:r.cust,st:r.status});
@@ -116,6 +124,7 @@ S.last=mapO(r.data);S.cart=[];S.C={...S.C,note:'',proof:'',file:null};go('ok')}c
 V.ok=()=>{const o=S.last;if(!o)return V.home();return`<h2>Pesanan berhasil</h2><div class="box"><div class="mu">Nomor pesanan</div><div class="big">${o.no}</div><div style="margin:6px 0">Status: <b>${ST[o.st]}</b>${o.c.pay!='cash'?'<br><span class="mu">Menunggu verifikasi pembayaran oleh admin.</span>':''}</div><div class="mu">Simpan nomor ini dan nomor HP untuk melacak pesanan.</div></div>
 <div class="box">${o.items.map(i=>`<div class="row" style="margin-bottom:6px"><span>${i.q}× ${i.l}</span><b>${R(i.u*i.q)}</b></div>`).join('')}<hr style="border-color:var(--line)"><div class="row"><span>Total</span><span class="tot">${R(o.total)}</span></div></div>
 <a class="btn w" style="display:block;text-align:center;text-decoration:none;margin-bottom:8px" target="_blank" rel="noopener" href="https://wa.me/6285727311319?text=${encodeURIComponent('Halo Babaha Kebab, pesanan saya '+o.no)}">Hubungi WhatsApp Babaha Kebab</a><button class="btn2 w" onclick="S.T={no:'${o.no}',ph:'${esc(o.c.phone)}',r:null,done:false};go('track')">Lacak pesanan</button>`};
+const dg=s=>String(s).replace(/\D/g,'').replace(/^62/,'0');
 async function find(){const T=S.T;const r=await sb.rpc('track_order',{p_no:T.no.trim().toUpperCase(),p_phone:T.ph});T.r=r.data&&r.data.length?mapO(r.data[0]):null;T.done=true;draw()}
 V.track=()=>{const T=S.T,o=T.r;let h=`<h2>Lacak pesanan</h2><label>Nomor pesanan</label><input value="${esc(T.no)}" oninput="S.T.no=this.value"><label>Nomor HP</label><input inputmode="tel" value="${esc(T.ph)}" oninput="S.T.ph=this.value"><button class="w" onclick="find()">Cek status</button>`;
 if(T.done&&!o)h+=`<div class="box mu" style="margin-top:12px">Pesanan tidak ditemukan. Periksa nomor pesanan dan nomor HP.</div>`;
