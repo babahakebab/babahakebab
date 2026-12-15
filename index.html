@@ -49,6 +49,9 @@ nav b{right:8px}.how{margin:0;padding-left:20px}.how li{margin:6px 0}.pr s{font-
 .stars{display:flex;gap:6px;margin:8px 0 12px}.stars button{background:#120e0c;color:var(--mu);border:1px solid var(--line);font-size:24px;padding:6px 12px}.stars button.on{color:var(--y);border-color:var(--y)}
 .rvimg{width:100%;max-height:220px;object-fit:cover;border-radius:12px;margin-top:8px;display:block}
 .hero .note{font-size:12px;opacity:.85;margin-top:14px}
+.adv{display:grid;gap:12px}.adv .it{display:flex;gap:12px;align-items:flex-start}.adv .ic{font-size:22px;line-height:1.2;flex:none}
+.sdesc{color:var(--mu);margin:-6px 0 12px}.hero.im{background-size:cover;background-position:center}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s}.steps li{display:flex;gap:12px;margin:10px 0}.steps li:before{counter-increment:s;content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:var(--y);color:#1b1410;font-weight:800;display:grid;place-items:center;font-size:13px}
 </style></head><body><div id="app"></div><nav id="nav"></nav><div id="ov"></div><div id="rv"></div><div id="ts"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
@@ -60,7 +63,16 @@ const ST=['Menunggu konfirmasi','Pesanan dikonfirmasi','Sedang diproses','Sedang
 const R=n=>'Rp'+Math.round(n).toLocaleString('id-ID'),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const sb=supabase.createClient(SB_URL,SB_KEY);
 const DAYS=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'],DEF=Array.from({length:7},()=>({open:'14:00',close:'21:30',closed:false}));
-let D={cats:['Paket Hemat','Kebab','Burger','Hotdog','Maryam','Minuman'],hero:{t:'Banyak Varian, Banyak Alasan Buat HAHAA!',s:'Dari kebab gurih sampai camilan manis, temukan rasa favoritmu di Babaha.',b:'Jelajahi Menu',n:'BABaha KEBAB - Get Your ’HAHA'},rv:[],orders:[],open:true,fee:5000,disc:0,sched:DEF,addr:'',wa:'6285727311319',P:[]};
+const DS={hero:{t:'Banyak Varian, Banyak Alasan Buat HAHAA!',s:'Dari kebab gurih sampai camilan manis, temukan rasa favoritmu di Babaha.',b:'Jelajahi Menu',l:'menu',u:'',n:'BABaha KEBAB - Get Your ’HAHA',img:''},
+secs:[{id:'hours',on:true,t:'Jam operasional',d:''},{id:'promo',on:true,t:'Menu promo',d:''},{id:'fav',on:true,t:'Favorit pelanggan',d:''},{id:'menu',on:true,t:'Menu',d:''},{id:'rev',on:true,t:'Ulasan pelanggan',d:''},{id:'adv',on:true,t:'Kenapa Babaha',d:''},{id:'how',on:true,t:'Cara pemesanan',d:''},{id:'loc',on:true,t:'Lokasi dan kontak',d:''}],
+promoIds:[],
+adv:[{i:'🥙',t:'Banyak pilihan varian',d:'Dari kebab gurih sampai camilan manis.'},{i:'📱',t:'Pesan tanpa daftar',d:'Cukup pilih menu dan isi data pesanan.'},{i:'🛵',t:'Delivery dan takeaway',d:'Diantar ke rumah atau ambil sendiri.'}],
+how:[{t:'Pilih menu',d:'Atur pedas, extra, dan catatan.'},{t:'Cek keranjang',d:'Lalu isi data pemesan.'},{t:'Pilih pengiriman dan pembayaran',d:'Delivery atau takeaway; tunai, QRIS, atau transfer.'},{t:'Konfirmasi',d:'Simpan nomor pesanan untuk melacak.'}],
+info:{maps:'',ig:'',dv:'',tk:'',pay:'Tunai, QRIS, dan transfer bank'},
+brand:{tag:'Get Your ’HAHA',acc:'#ffc43a',logo:''}};
+const mergeSite=s=>({hero:{...DS.hero,...(s.hero||{})},secs:(s.secs||[]).concat(DS.secs.filter(x=>!(s.secs||[]).some(y=>y.id==x.id))),promoIds:s.promoIds||[],adv:s.adv||DS.adv,how:s.how||DS.how,info:{...DS.info,...(s.info||{})},brand:{...DS.brand,...(s.brand||{})}});
+const applyBrand=()=>document.documentElement.style.setProperty('--y',D.site.brand.acc||'#ffc43a');
+let D={cats:['Paket Hemat','Kebab','Burger','Hotdog','Maryam','Minuman'],site:DS,rv:[],orders:[],open:true,fee:5000,disc:0,sched:DEF,addr:'',wa:'6285727311319',P:[]};
 const wib=()=>{const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Jakarta',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),g=t=>p.find(x=>x.type==t).value;return{d:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday')),m:(+g('hour')%24)*60+(+g('minute'))}};
 const tm=s=>{const a=String(s).split(':');return(+a[0])*60+(+a[1]||0)};
 const isOpen=()=>{if(!D.open)return false;const w=wib(),x=D.sched[w.d];if(!x||x.closed)return false;const a=tm(x.open),b=tm(x.close);return b>a?w.m>=a&&w.m<b:(w.m>=a||w.m<b)};
@@ -69,7 +81,7 @@ const mapO=r=>({no:r.order_no,at:r.created_at,items:r.items,sub:r.subtotal,disc:
 async function load(){const[a,b,c]=await Promise.all([sb.from('products').select('*').order('id'),sb.from('settings').select('*').eq('id',1).single(),sb.from('categories').select('*').order('sort')]);
 if(c.data&&c.data.length)D.cats=c.data.map(x=>x.name);
 if(a.data)D.P=a.data.map(r=>({id:r.id,c:r.category,n:r.name,p:r.price,d:r.description,s:r.spicy?1:0,on:r.active?1:0,out:r.sold_out?1:0,img:r.image_url,np:r.normal_price,best:r.best}));
-if(b.data){D.open=b.data.open;D.fee=b.data.fee;D.disc=b.data.disc;D.hours=b.data.hours;D.addr=b.data.address;D.wa=b.data.wa;D.sched=b.data.schedule||DEF;if(b.data.hero_title)D.hero={t:b.data.hero_title,s:b.data.hero_sub,b:b.data.hero_btn,n:b.data.hero_note}}
+if(b.data){D.open=b.data.open;D.fee=b.data.fee;D.disc=b.data.disc;D.hours=b.data.hours;D.addr=b.data.address;D.wa=b.data.wa;D.sched=b.data.schedule||DEF;D.site=mergeSite(b.data.site||{});applyBrand()}
 draw();loadRV()}
 let S={v:'home',cat:'Semua',cart:[],M:null,C:{m:'delivery',pay:'cash',name:'',phone:'',addr:'',land:'',kec:'',note:'',time:'',proof:''},T:{no:'',ph:'',r:null,done:false},last:null};
 const P=id=>D.P.find(p=>p.id==id),unit=it=>P(it.pid).p+it.ex.reduce((s,i)=>s+EX[i][1],0),sub=()=>S.cart.reduce((s,it)=>s+unit(it)*it.q,0);
@@ -98,21 +110,27 @@ function lines(it){const p=P(it.pid);return esc(p.n)+(p.s?' · '+SP[it.sp]:'')+(
 const V={};
 const IC={home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',menu:'<path d="M5 3v6a3 3 0 0 0 6 0V3M8 3v18M17 21V3c-2.5 1.5-3.5 4-3.5 7 0 1.5 1 2.5 3.5 3"/>',cart:'<path d="M6 7h12l1 13H5zM9 7a3 3 0 0 1 6 0"/>',hist:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/>',track:'<path d="M12 3 4 7v10l8 4 8-4V7zM4 7l8 4 8-4M12 11v10"/>'};
 const svg=k=>`<svg viewBox="0 0 24 24">${IC[k]}</svg>`;
-const logo=()=>`<img class="lg" src="logo.png" alt="Babaha Kebab" onerror="this.style.display='none'">`;
+const logo=()=>`<img class="lg" src="${esc(D.site.brand.logo||'logo.png')}" alt="Babaha Kebab" onerror="this.style.display='none'">`;
 const pic=p=>p.img?'<img src="'+esc(p.img)+'" alt="" loading="lazy">':esc(p.n.replace(/^(Kebab|Burger|Hotdog|Maryam|Paket) /,'')[0]);
 const isP=p=>p.np&&p.np>p.p;
-const head=()=>`<div class="top"><div class="brand">${logo()}<div><div class="logo">BABAHA <b>KEBAB</b></div><div class="tag">Get Your ’HAHA</div></div></div>${pill()}</div>`;
+const head=()=>`<div class="top"><div class="brand">${logo()}<div><div class="logo">BABAHA <b>KEBAB</b></div><div class="tag">${esc(D.site.brand.tag)}</div></div></div>${pill()}</div>`;
 const grid=L=>'<div class="grid">'+L.map(card).join('')+'</div>';
 const sec=(t,L)=>L.length?`<h2>${t}</h2>${grid(L)}`:'';
 const menuBlock=()=>{const L=D.P.filter(p=>p.on&&(S.cat=='Semua'||p.c==S.cat));return`<div class="chips">${['Semua',...D.cats].map(c=>`<button class="${S.cat==c?'on':''}" onclick="S.cat='${c}';draw()">${c}</button>`).join('')}</div><div style="margin-top:12px">${grid(L)}</div>`};
-V.home=()=>`${head()}<div class="hero"><h1>${esc(D.hero.t)}</h1><p>${esc(D.hero.s)}</p><button onclick="go('menu')">${esc(D.hero.b)} →</button>${D.hero.n?`<div class="note">${esc(D.hero.n)}</div>`:''}</div>
-${hoursBox()}
-${sec('Menu promo',D.P.filter(p=>p.on&&isP(p)))}${sec('Terlaris',D.P.filter(p=>p.on&&p.best))}
-<h2>Menu</h2>${menuBlock()}
-${rvBox()}<h2>Cara pemesanan</h2><div class="box"><ol class="how"><li>Pilih menu, atur pedas, extra, dan catatan.</li><li>Cek keranjang, lalu isi data pemesan.</li><li>Pilih delivery atau takeaway dan metode pembayaran.</li><li>Konfirmasi, lalu simpan nomor pesanan untuk melacak.</li></ol></div>
-<h2>Lokasi dan kontak</h2><div class="box"><b>Alamat</b><div class="mu">${D.addr?esc(D.addr):'Alamat belum diatur.'}</div><div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">${D.addr?`<a class="btn btn2 sm" style="text-decoration:none;display:inline-block" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(D.addr)}" target="_blank" rel="noopener">Buka di Maps</a>`:''}<a class="btn sm" style="text-decoration:none;display:inline-block" href="https://wa.me/${D.wa}" target="_blank" rel="noopener">WhatsApp ${esc(D.wa)}</a></div></div>`;
-const hoursBox=()=>{const w=wib(),x=D.sched[w.d]||{closed:true},f=y=>y.closed?'Libur':y.open.replace(':','.')+' - '+y.close.replace(':','.')+' WIB';
-return`<div class="box"><b>Jam operasional</b><div style="margin-top:6px">Hari ini, ${DAYS[w.d]}: <b>${f(x)}</b></div><details style="margin-top:8px"><summary class="mu" style="cursor:pointer">Lihat semua hari</summary>${DAYS.map((n,i)=>`<div class="row ${i==w.d?'':'mu'}" style="padding:3px 0"><span>${n}</span><span>${f(D.sched[i]||{closed:true})}</span></div>`).join('')}</details></div>`};
+const dsc=s=>s.d?`<div class="sdesc">${esc(s.d)}</div>`:'';
+const secP=(s,L)=>L.length?`<h2>${esc(s.t)}</h2>${dsc(s)}${grid(L)}`:'';
+const promoL=()=>{const L=D.P.filter(p=>p.on&&isP(p)),k=L.filter(p=>(D.site.promoIds||[]).includes(p.id));return k.length?k:L};
+const favL=()=>D.P.filter(p=>p.on&&p.best);
+const advBox=s=>D.site.adv.length?`<h2>${esc(s.t)}</h2>${dsc(s)}<div class="box adv">${D.site.adv.map(a=>`<div class="it"><div class="ic">${esc(a.i)}</div><div><b>${esc(a.t)}</b><div class="mu">${esc(a.d)}</div></div></div>`).join('')}</div>`:'';
+const howBox=s=>D.site.how.length?`<h2>${esc(s.t)}</h2>${dsc(s)}<div class="box"><ol class="steps">${D.site.how.map(a=>`<li><div><b>${esc(a.t)}</b><div class="mu">${esc(a.d)}</div></div></li>`).join('')}</ol></div>`:'';
+const locBox=s=>{const i=D.site.info,mp=i.maps||(D.addr?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(D.addr):'');
+return`<h2>${esc(s.t)}</h2>${dsc(s)}<div class="box"><b>Alamat</b><div class="mu">${D.addr?esc(D.addr):'Alamat belum diatur.'}</div>${[['Delivery',i.dv],['Takeaway',i.tk],['Pembayaran',i.pay]].filter(x=>x[1]).map(x=>`<div style="margin-top:8px"><b>${x[0]}</b><div class="mu">${esc(x[1])}</div></div>`).join('')}<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">${mp?`<a class="btn btn2 sm" style="text-decoration:none;display:inline-block" href="${esc(mp)}" target="_blank" rel="noopener">Buka di Maps</a>`:''}<a class="btn sm" style="text-decoration:none;display:inline-block" href="https://wa.me/${D.wa}" target="_blank" rel="noopener">WhatsApp ${esc(D.wa)}</a>${i.ig?`<a class="btn btn2 sm" style="text-decoration:none;display:inline-block" href="${esc(i.ig)}" target="_blank" rel="noopener">Instagram</a>`:''}</div></div>`};
+const heroGo=()=>{const h=D.site.hero;if(h.l=='wa')open('https://wa.me/'+D.wa);else if(h.l=='url'&&h.u)open(h.u,'_blank');else go('menu')};
+const heroBox=()=>{const h=D.site.hero;return`<div class="hero ${h.img?'im':''}" ${h.img?`style="background-image:linear-gradient(rgba(20,8,6,.55),rgba(20,8,6,.7)),url('${esc(h.img)}')"`:''}><h1>${esc(h.t)}</h1><p>${esc(h.s)}</p><button onclick="heroGo()">${esc(h.b)} →</button>${h.n?`<div class="note">${esc(h.n)}</div>`:''}</div>`};
+const SEC={hours:s=>hoursBox(s),promo:s=>secP(s,promoL()),fav:s=>secP(s,favL()),menu:s=>`<h2>${esc(s.t)}</h2>${dsc(s)}${menuBlock()}`,rev:s=>rvBox(s),adv:s=>advBox(s),how:s=>howBox(s),loc:s=>locBox(s)};
+V.home=()=>`${head()}${heroBox()}${D.site.secs.filter(s=>s.on&&SEC[s.id]).map(s=>SEC[s.id](s)).join('')}`;
+const hoursBox=s=>{const w=wib(),x=D.sched[w.d]||{closed:true},f=y=>y.closed?'Libur':y.open.replace(':','.')+' - '+y.close.replace(':','.')+' WIB';
+return`<div class="box"><b>${esc(s.t)}</b>${s.d?`<div class="mu">${esc(s.d)}</div>`:''}<div style="margin-top:6px">Hari ini, ${DAYS[w.d]}: <b>${f(x)}</b></div><details style="margin-top:8px"><summary class="mu" style="cursor:pointer">Lihat semua hari</summary>${DAYS.map((n,i)=>`<div class="row ${i==w.d?'':'mu'}" style="padding:3px 0"><span>${n}</span><span>${f(D.sched[i]||{closed:true})}</span></div>`).join('')}</details></div>`};
 V.menu=()=>`${head()}<h2 style="margin-top:6px">Menu</h2>${menuBlock()}`;
 const HK='bb-hist';
 const hget=()=>{try{return JSON.parse(localStorage.getItem(HK))||[]}catch(e){return[]}};
@@ -135,8 +153,8 @@ async function sendRV(){const v=S.RV;if(!v||v.busy)return;v.busy=true;toast('Men
 try{if(v.file){const b=await shrink(v.file);const path='r-'+Date.now()+'-'+Math.random().toString(36).slice(2)+'.jpg';const u=await sb.storage.from('reviews').upload(path,b,{contentType:'image/jpeg'});if(!u.error)photo=path}
 const r=await sb.rpc('submit_review',{p_no:v.no,p_phone:v.ph,p_rating:v.rating,p_comment:v.comment.slice(0,500),p_photo:photo});if(r.error)throw r.error;
 (S.RD=S.RD||[]).push(v.no);S.RV=null;toast('Terima kasih atas ulasanmu!');await loadRV();draw()}catch(e){v.busy=false;toast('Gagal mengirim ulasan. Mungkin pesanan ini sudah diulas.')}}
-const rvBox=()=>{const L=D.rv;if(!L.length)return'';const avg=L.reduce((s,r)=>s+r.rating,0)/L.length;
-return`<h2>Ulasan pelanggan</h2><div class="box"><div class="row"><div><span class="big">${avg.toFixed(1)}</span> ${stars(Math.round(avg))}</div><span class="mu">${L.length} ulasan</span></div></div>${(S.allRV?L:L.slice(0,5)).map(r=>`<div class="box"><div class="row"><b>${esc(r.name)}</b>${stars(r.rating)}</div><div class="mu" style="font-size:12px">${new Date(r.created_at).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})}</div><div class="mu" style="margin:6px 0">Memesan: ${esc(r.items)}</div>${r.comment?`<div>${esc(r.comment)}</div>`:''}${r.photo?`<a href="${rvUrl(r.photo)}" target="_blank" rel="noopener"><img class="rvimg" src="${rvUrl(r.photo)}" alt="" loading="lazy"></a>`:''}${r.reply?`<div class="box" style="margin:10px 0 0;background:#120e0c"><b>Balasan Babaha Kebab</b><div>${esc(r.reply)}</div></div>`:''}</div>`).join('')}${L.length>5?`<button class="btn2 w" onclick="S.allRV=!S.allRV;draw()">${S.allRV?'Tampilkan lebih sedikit':'Lihat semua ulasan ('+L.length+')'}</button>`:''}`};
+const rvBox=s=>{const L=D.rv;if(!L.length)return'';const avg=L.reduce((s,r)=>s+r.rating,0)/L.length;
+return`<h2>${esc(s.t)}</h2>${dsc(s)}<div class="box"><div class="row"><div><span class="big">${avg.toFixed(1)}</span> ${stars(Math.round(avg))}</div><span class="mu">${L.length} ulasan</span></div></div>${(S.allRV?L:L.slice(0,5)).map(r=>`<div class="box"><div class="row"><b>${esc(r.name)}</b>${stars(r.rating)}</div><div class="mu" style="font-size:12px">${new Date(r.created_at).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})}</div><div class="mu" style="margin:6px 0">Memesan: ${esc(r.items)}</div>${r.comment?`<div>${esc(r.comment)}</div>`:''}${r.photo?`<a href="${rvUrl(r.photo)}" target="_blank" rel="noopener"><img class="rvimg" src="${rvUrl(r.photo)}" alt="" loading="lazy"></a>`:''}${r.reply?`<div class="box" style="margin:10px 0 0;background:#120e0c"><b>Balasan Babaha Kebab</b><div>${esc(r.reply)}</div></div>`:''}</div>`).join('')}${L.length>5?`<button class="btn2 w" onclick="S.allRV=!S.allRV;draw()">${S.allRV?'Tampilkan lebih sedikit':'Lihat semua ulasan ('+L.length+')'}</button>`:''}`};
 V.cart=()=>{if(!S.cart.length)return`<h2>Keranjang</h2><div class="box mu">Keranjang masih kosong. Pilih menu dulu.</div><button class="w" onclick="go('home')">Lihat menu</button>`;
 const s=sub(),d=Math.round(s*D.disc/100);return`<h2>Keranjang</h2>${S.cart.map((it,i)=>`<div class="box"><div class="mu" style="margin-bottom:8px">${lines(it)}</div><div class="row"><div class="q"><button onclick="cq(${i},-1)">−</button><b>${it.q}</b><button onclick="cq(${i},1)">+</button></div><span>${R(unit(it))} × ${it.q} = <b>${R(unit(it)*it.q)}</b></span></div><div style="margin-top:10px;display:flex;gap:8px"><button class="btn2 sm" onclick="editIt(${i})">Edit</button><button class="btn2 sm" onclick="delIt(${i})">Hapus</button></div></div>`).join('')}
 <button class="btn2 w" onclick="go('home')" style="margin-bottom:12px">Tambah produk lain</button>
