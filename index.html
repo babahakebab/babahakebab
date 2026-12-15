@@ -48,37 +48,40 @@ nav b{right:8px}.how{margin:0;padding-left:20px}.how li{margin:6px 0}.pr s{font-
 .hero{margin-bottom:12px}h2{margin:26px 0 12px}
 .stars{display:flex;gap:6px;margin:8px 0 12px}.stars button{background:#120e0c;color:var(--mu);border:1px solid var(--line);font-size:24px;padding:6px 12px}.stars button.on{color:var(--y);border-color:var(--y)}
 .rvimg{width:100%;max-height:220px;object-fit:cover;border-radius:12px;margin-top:8px;display:block}
+.hero .note{font-size:12px;opacity:.85;margin-top:14px}
 </style></head><body><div id="app"></div><nav id="nav"></nav><div id="ov"></div><div id="rv"></div><div id="ts"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 const SB_URL='https://mmulatsmhgiyphezszqc.supabase.co',SB_KEY='sb_publishable_8IxjWq6G-H9ol0NkkxbTUA_SKcKavQ_';
-const CATS=['Paket Hemat','Kebab','Burger','Hotdog','Maryam','Minuman'],COL={'Paket Hemat':'#b3261e','Kebab':'#c2410c','Burger':'#92400e','Hotdog':'#9a3412','Maryam':'#7c2d12','Minuman':'#1e3a5f'};
+const COL={'Paket Hemat':'#b3261e','Kebab':'#c2410c','Burger':'#92400e','Hotdog':'#9a3412','Maryam':'#7c2d12','Minuman':'#1e3a5f'};
+const col=c=>COL[c]||['#b3261e','#c2410c','#92400e','#7c2d12','#1e3a5f','#3f6212','#6b21a8'][[...c].reduce((s,x)=>s+x.charCodeAt(0),0)%7];
 const EX=[['Extra Beef',5000],['Extra Mozzarella',5000],['Extra Egg',5000],['Extra Cheese',4000]],SP=['Tidak pedas','Sedang','Pedas','Extra pedas'];
 const ST=['Menunggu konfirmasi','Pesanan dikonfirmasi','Sedang diproses','Sedang disiapkan','Siap diambil','Sedang diantar','Pesanan selesai','Pesanan dibatalkan'];
 const R=n=>'Rp'+Math.round(n).toLocaleString('id-ID'),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const sb=supabase.createClient(SB_URL,SB_KEY);
 const DAYS=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'],DEF=Array.from({length:7},()=>({open:'14:00',close:'21:30',closed:false}));
-let D={rv:[],orders:[],open:true,fee:5000,disc:0,sched:DEF,addr:'',wa:'6285727311319',P:[]};
+let D={cats:['Paket Hemat','Kebab','Burger','Hotdog','Maryam','Minuman'],hero:{t:'Banyak Varian, Banyak Alasan Buat HAHAA!',s:'Dari kebab gurih sampai camilan manis, temukan rasa favoritmu di Babaha.',b:'Jelajahi Menu',n:'BABaha KEBAB - Get Your ’HAHA'},rv:[],orders:[],open:true,fee:5000,disc:0,sched:DEF,addr:'',wa:'6285727311319',P:[]};
 const wib=()=>{const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Jakarta',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),g=t=>p.find(x=>x.type==t).value;return{d:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday')),m:(+g('hour')%24)*60+(+g('minute'))}};
 const tm=s=>{const a=String(s).split(':');return(+a[0])*60+(+a[1]||0)};
 const isOpen=()=>{if(!D.open)return false;const w=wib(),x=D.sched[w.d];if(!x||x.closed)return false;const a=tm(x.open),b=tm(x.close);return b>a?w.m>=a&&w.m<b:(w.m>=a||w.m<b)};
 const pill=()=>{const o=isOpen();return`<span class="pill st-pill ${o?'':'x'}"><i></i>${o?'Buka':'Tutup'}</span>`};
 const mapO=r=>({no:r.order_no,at:r.created_at,items:r.items,sub:r.subtotal,disc:r.discount,fee:r.fee,total:r.total,c:r.cust,st:r.status});
-async function load(){const[a,b]=await Promise.all([sb.from('products').select('*').order('id'),sb.from('settings').select('*').eq('id',1).single()]);
+async function load(){const[a,b,c]=await Promise.all([sb.from('products').select('*').order('id'),sb.from('settings').select('*').eq('id',1).single(),sb.from('categories').select('*').order('sort')]);
+if(c.data&&c.data.length)D.cats=c.data.map(x=>x.name);
 if(a.data)D.P=a.data.map(r=>({id:r.id,c:r.category,n:r.name,p:r.price,d:r.description,s:r.spicy?1:0,on:r.active?1:0,out:r.sold_out?1:0,img:r.image_url,np:r.normal_price,best:r.best}));
-if(b.data){D.open=b.data.open;D.fee=b.data.fee;D.disc=b.data.disc;D.hours=b.data.hours;D.addr=b.data.address;D.wa=b.data.wa;D.sched=b.data.schedule||DEF}
+if(b.data){D.open=b.data.open;D.fee=b.data.fee;D.disc=b.data.disc;D.hours=b.data.hours;D.addr=b.data.address;D.wa=b.data.wa;D.sched=b.data.schedule||DEF;if(b.data.hero_title)D.hero={t:b.data.hero_title,s:b.data.hero_sub,b:b.data.hero_btn,n:b.data.hero_note}}
 draw();loadRV()}
 let S={v:'home',cat:'Semua',cart:[],M:null,C:{m:'delivery',pay:'cash',name:'',phone:'',addr:'',land:'',kec:'',note:'',time:'',proof:''},T:{no:'',ph:'',r:null,done:false},last:null};
 const P=id=>D.P.find(p=>p.id==id),unit=it=>P(it.pid).p+it.ex.reduce((s,i)=>s+EX[i][1],0),sub=()=>S.cart.reduce((s,it)=>s+unit(it)*it.q,0);
 const tot=()=>{const s=sub(),d=Math.round(s*D.disc/100),f=S.C.m=='delivery'?D.fee:0;return{s,d,f,t:s-d+f}};
 const go=v=>{S.v=v;draw();scrollTo(0,0);if(v=='hist')loadH()};
 function toast(m){const t=document.getElementById('ts');t.innerHTML='<div class="toast">'+esc(m)+'</div>';setTimeout(()=>t.innerHTML='',2600)}
-function card(p){return`<div class="pc ${p.on&&!p.out?'':'off'}" onclick="openP(${p.id})"><div class="ph" style="background:${COL[p.c]}">${pic(p)}${isP(p)?'<span class="sale">PROMO</span>':''}</div><div class="pb"><b>${esc(p.n)}</b><small>${esc(p.d)}</small><span class="pr">${p.out?'Habis':(isP(p)?'<s class="mu">'+R(p.np)+'</s> ':'')+R(p.p)}</span></div></div>`}
+function card(p){return`<div class="pc ${p.on&&!p.out?'':'off'}" onclick="openP(${p.id})"><div class="ph" style="background:${col(p.c)}">${pic(p)}${isP(p)?'<span class="sale">PROMO</span>':''}</div><div class="pb"><b>${esc(p.n)}</b><small>${esc(p.d)}</small><span class="pr">${p.out?'Habis':(isP(p)?'<s class="mu">'+R(p.np)+'</s> ':'')+R(p.p)}</span></div></div>`}
 function nav(){const n=S.cart.reduce((s,i)=>s+i.q,0),el=document.getElementById('nav');el.style.display=S.v=='admin'?'none':'flex';
 el.innerHTML=[['home','Beranda'],['menu','Menu'],['cart','Keranjang'],['hist','Riwayat'],['track','Lacak']].map(([v,l])=>`<button class="${S.v==v||(v=='cart'&&['co','rev'].includes(S.v))?'on':''}" onclick="go('${v}')">${svg(v)}${l}${v=='cart'&&n?'<b>'+n+'</b>':''}</button>`).join('')}
 function draw(){nav();const a=document.getElementById('app');a.innerHTML=V[S.v]();sheet();rvSheet()}
 function sheet(){const o=document.getElementById('ov'),M=S.M;if(!M){o.innerHTML='';return}const p=P(M.pid),u=p.p+M.ex.reduce((s,i)=>s+EX[i][1],0);
-o.innerHTML=`<div class="sheet" onclick="if(event.target==this){S.M=null;sheet()}"><div><div class="ph" style="background:${COL[p.c]};border-radius:14px;aspect-ratio:4/3">${pic(p)}</div><h2 style="margin-top:12px">${esc(p.n)}</h2><div class="mu">${esc(p.d)}</div>
+o.innerHTML=`<div class="sheet" onclick="if(event.target==this){S.M=null;sheet()}"><div><div class="ph" style="background:${col(p.c)};border-radius:14px;aspect-ratio:4/3">${pic(p)}</div><h2 style="margin-top:12px">${esc(p.n)}</h2><div class="mu">${esc(p.d)}</div>
 ${p.s?`<h3 style="margin:14px 0 4px;font-size:15px">Tingkat pedas</h3><div class="opt">${SP.map((s,i)=>`<button class="${M.sp==i?'on':''}" onclick="S.M.sp=${i};sheet()">${s}</button>`).join('')}</div>`:''}
 <h3 style="margin:14px 0 4px;font-size:15px">Extra</h3><div class="opt">${EX.map((e,i)=>`<button class="${M.ex.includes(i)?'on':''}" onclick="tx(${i})">${e[0]} +${R(e[1])}</button>`).join('')}</div>
 <label>Catatan</label><textarea rows="2" placeholder="Contoh: tidak pakai bawang, saus dipisah" oninput="S.M.note=this.value">${esc(M.note)}</textarea>
@@ -101,8 +104,8 @@ const isP=p=>p.np&&p.np>p.p;
 const head=()=>`<div class="top"><div class="brand">${logo()}<div><div class="logo">BABAHA <b>KEBAB</b></div><div class="tag">Get Your ’HAHA</div></div></div>${pill()}</div>`;
 const grid=L=>'<div class="grid">'+L.map(card).join('')+'</div>';
 const sec=(t,L)=>L.length?`<h2>${t}</h2>${grid(L)}`:'';
-const menuBlock=()=>{const L=D.P.filter(p=>p.on&&(S.cat=='Semua'||p.c==S.cat));return`<div class="chips">${['Semua',...CATS].map(c=>`<button class="${S.cat==c?'on':''}" onclick="S.cat='${c}';draw()">${c}</button>`).join('')}</div><div style="margin-top:12px">${grid(L)}</div>`};
-V.home=()=>`${head()}<div class="hero"><h1>Kebab hangat, dipesan dari HP.</h1><p>Pilih menu, atur pedas dan extra, langsung pesan tanpa daftar.</p><button onclick="go('menu')">Pesan Sekarang</button></div>
+const menuBlock=()=>{const L=D.P.filter(p=>p.on&&(S.cat=='Semua'||p.c==S.cat));return`<div class="chips">${['Semua',...D.cats].map(c=>`<button class="${S.cat==c?'on':''}" onclick="S.cat='${c}';draw()">${c}</button>`).join('')}</div><div style="margin-top:12px">${grid(L)}</div>`};
+V.home=()=>`${head()}<div class="hero"><h1>${esc(D.hero.t)}</h1><p>${esc(D.hero.s)}</p><button onclick="go('menu')">${esc(D.hero.b)} →</button>${D.hero.n?`<div class="note">${esc(D.hero.n)}</div>`:''}</div>
 ${hoursBox()}
 ${sec('Menu promo',D.P.filter(p=>p.on&&isP(p)))}${sec('Terlaris',D.P.filter(p=>p.on&&p.best))}
 <h2>Menu</h2>${menuBlock()}
@@ -121,7 +124,7 @@ return`<h2>Riwayat pesanan</h2>${b}`};
 const shrink=(f,max=1000)=>new Promise(res=>{const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>res(b||f),'image/jpeg',.85)};im.onerror=()=>res(f);im.src=u});
 const stars=n=>'<span style="color:var(--y);letter-spacing:1px">'+'★'.repeat(n)+'<span style="color:var(--line)">'+'★'.repeat(5-n)+'</span></span>';
 const rvUrl=p=>sb.storage.from('reviews').getPublicUrl(p).data.publicUrl;
-async function loadRV(){const r=await sb.from('reviews').select('*').order('created_at',{ascending:false}).limit(100);if(r.data){D.rv=r.data;draw()}}
+async function loadRV(){const r=await sb.from('reviews').select('*').order('created_at',{ascending:false}).limit(500);if(r.data){D.rv=r.data;draw()}}
 const reviewed=no=>D.rv.some(r=>r.order_no==no)||(S.RD||[]).includes(no);
 const rvBtn=(o,s)=>o.st!=6?'':reviewed(o.no)?'<div class="mu" style="margin-top:10px">Terima kasih, ulasanmu sudah tercatat.</div>':`<button class="w" style="margin-top:10px" onclick="${s=='T'?'openRV(S.T.r)':'openRVH('+s+')'}">Beri ulasan</button>`;
 function openRV(o){S.RV={no:o.no,ph:o.c.phone,items:o.items.map(i=>i.q+'× '+i.n).join(', '),rating:5,comment:'',file:null,busy:false};rvSheet()}
@@ -133,7 +136,7 @@ try{if(v.file){const b=await shrink(v.file);const path='r-'+Date.now()+'-'+Math.
 const r=await sb.rpc('submit_review',{p_no:v.no,p_phone:v.ph,p_rating:v.rating,p_comment:v.comment.slice(0,500),p_photo:photo});if(r.error)throw r.error;
 (S.RD=S.RD||[]).push(v.no);S.RV=null;toast('Terima kasih atas ulasanmu!');await loadRV();draw()}catch(e){v.busy=false;toast('Gagal mengirim ulasan. Mungkin pesanan ini sudah diulas.')}}
 const rvBox=()=>{const L=D.rv;if(!L.length)return'';const avg=L.reduce((s,r)=>s+r.rating,0)/L.length;
-return`<h2>Ulasan pelanggan</h2><div class="box"><div class="row"><div><span class="big">${avg.toFixed(1)}</span> ${stars(Math.round(avg))}</div><span class="mu">${L.length} ulasan</span></div></div>${L.slice(0,5).map(r=>`<div class="box"><div class="row"><b>${esc(r.name)}</b>${stars(r.rating)}</div><div class="mu" style="font-size:12px">${new Date(r.created_at).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})}</div><div class="mu" style="margin:6px 0">Memesan: ${esc(r.items)}</div>${r.comment?`<div>${esc(r.comment)}</div>`:''}${r.photo?`<a href="${rvUrl(r.photo)}" target="_blank" rel="noopener"><img class="rvimg" src="${rvUrl(r.photo)}" alt="" loading="lazy"></a>`:''}${r.reply?`<div class="box" style="margin:10px 0 0;background:#120e0c"><b>Balasan Babaha Kebab</b><div>${esc(r.reply)}</div></div>`:''}</div>`).join('')}`};
+return`<h2>Ulasan pelanggan</h2><div class="box"><div class="row"><div><span class="big">${avg.toFixed(1)}</span> ${stars(Math.round(avg))}</div><span class="mu">${L.length} ulasan</span></div></div>${(S.allRV?L:L.slice(0,5)).map(r=>`<div class="box"><div class="row"><b>${esc(r.name)}</b>${stars(r.rating)}</div><div class="mu" style="font-size:12px">${new Date(r.created_at).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})}</div><div class="mu" style="margin:6px 0">Memesan: ${esc(r.items)}</div>${r.comment?`<div>${esc(r.comment)}</div>`:''}${r.photo?`<a href="${rvUrl(r.photo)}" target="_blank" rel="noopener"><img class="rvimg" src="${rvUrl(r.photo)}" alt="" loading="lazy"></a>`:''}${r.reply?`<div class="box" style="margin:10px 0 0;background:#120e0c"><b>Balasan Babaha Kebab</b><div>${esc(r.reply)}</div></div>`:''}</div>`).join('')}${L.length>5?`<button class="btn2 w" onclick="S.allRV=!S.allRV;draw()">${S.allRV?'Tampilkan lebih sedikit':'Lihat semua ulasan ('+L.length+')'}</button>`:''}`};
 V.cart=()=>{if(!S.cart.length)return`<h2>Keranjang</h2><div class="box mu">Keranjang masih kosong. Pilih menu dulu.</div><button class="w" onclick="go('home')">Lihat menu</button>`;
 const s=sub(),d=Math.round(s*D.disc/100);return`<h2>Keranjang</h2>${S.cart.map((it,i)=>`<div class="box"><div class="mu" style="margin-bottom:8px">${lines(it)}</div><div class="row"><div class="q"><button onclick="cq(${i},-1)">−</button><b>${it.q}</b><button onclick="cq(${i},1)">+</button></div><span>${R(unit(it))} × ${it.q} = <b>${R(unit(it)*it.q)}</b></span></div><div style="margin-top:10px;display:flex;gap:8px"><button class="btn2 sm" onclick="editIt(${i})">Edit</button><button class="btn2 sm" onclick="delIt(${i})">Hapus</button></div></div>`).join('')}
 <button class="btn2 w" onclick="go('home')" style="margin-bottom:12px">Tambah produk lain</button>
