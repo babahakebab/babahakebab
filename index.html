@@ -187,5 +187,57 @@ async function find(){const T=S.T;const r=await sb.rpc('track_order',{p_no:T.no.
 V.track=()=>{const T=S.T,o=T.r;let h=`<h2>Lacak pesanan</h2><label>Nomor pesanan</label><input value="${esc(T.no)}" oninput="S.T.no=this.value"><label>Nomor HP</label><input inputmode="tel" value="${esc(T.ph)}" oninput="S.T.ph=this.value"><button class="w" onclick="find()">Cek status</button>`;
 if(T.done&&!o)h+=`<div class="box mu" style="margin-top:12px">Pesanan tidak ditemukan. Periksa nomor pesanan dan nomor HP.</div>`;
 if(o){const flow=o.st==7?[0,7]:[0,1,2,3,o.c.m=='delivery'?5:4,6];h+=`<div class="box" style="margin-top:14px"><b>${o.no}</b> · ${R(o.total)}<div style="margin-top:10px">${flow.map(i=>`<div class="st ${i<o.st&&o.st!=7?'d':''} ${i==o.st?'n':''}">${ST[i]}</div>`).join('')}</div></div><div style="margin-top:12px">${rvBtn(o,'T')}</div>`}return h};
-draw();load();setInterval(()=>document.querySelectorAll('.st-pill').forEach(e=>e.outerHTML=pill()),60000);
+draw();load();setInterval(()=>document.querySelectorAll('.st-pill').forEach(e=>e.outerHTML=pill()),60000);// Pesanan via WhatsApp untuk Babaha Kebab
+const WA_TOKO = '6285727311319';
+
+// Checkout: hilangkan QRIS/rekening contoh dan upload bukti
+const coLama = V.co;
+V.co = () => {
+  let html = coLama();
+  if (S.C.pay === 'cash') return html;
+  const minta = S.C.pay === 'qris' ? 'kode QRIS' : 'nomor rekening';
+  return html.replace(
+    /(Transfer bank<\/button><\/div>)[\s\S]*?(<div class="box"><table>)/,
+    `$1<div class="box mu">Setelah konfirmasi pesanan, minta ${minta} lewat WhatsApp. Bukti bayar dikirim di chat yang sama.</div>$2`
+  );
+};
+
+// Halaman berhasil: tombol WhatsApp berisi rincian pesanan
+V.ok = () => {
+  const o = S.last;
+  if (!o) return V.home();
+  const c = o.c;
+  const bayar = { cash: 'Tunai', qris: 'QRIS', bank: 'Transfer bank' }[c.pay];
+  const minta = c.pay === 'qris' ? 'Mohon kirim kode QRIS-nya.'
+    : c.pay === 'bank' ? 'Mohon kirim nomor rekeningnya.' : '';
+  const antar = c.m === 'delivery'
+    ? 'Delivery: ' + [c.addr, c.land, c.kec].filter(Boolean).join(', ')
+    : 'Takeaway' + (c.time ? ', jam ' + c.time : '');
+  const pesan = [
+    'Halo Babaha Kebab, saya sudah pesan.',
+    'No. order: ' + o.no,
+    'Nama: ' + c.name,
+    'No. HP: ' + c.phone,
+    '',
+    ...o.items.map(i => `${i.q}x ${i.l || i.n} = ${R(i.u * i.q)}`),
+    '',
+    o.fee ? 'Ongkir: ' + R(o.fee) : '',
+    'Total: ' + R(o.total),
+    antar,
+    c.note ? 'Catatan: ' + c.note : '',
+    'Pembayaran: ' + bayar,
+    minta
+  ].filter((x, n, a) => x || a[n - 1]).join('\n').trim();
+  const tombol = c.pay === 'qris' ? 'Kirim pesanan & minta QRIS'
+    : c.pay === 'bank' ? 'Kirim pesanan & minta no. rekening'
+    : 'Kirim pesanan ke WhatsApp';
+
+  return `<h2>Pesanan tersimpan</h2>
+  <div class="box"><div class="mu">Nomor pesanan</div><div class="big">${o.no}</div>
+  <div>Satu langkah lagi: tekan tombol di bawah, lalu tekan <b>Kirim</b> di WhatsApp.</div></div>
+  <div class="box">${o.items.map(i => `<div class="row" style="margin-bottom:6px"><span>${i.q}× ${i.l || i.n}</span><b>${R(i.u * i.q)}</b></div>`).join('')}
+  <div class="row"><span>Total</span><span class="tot">${R(o.total)}</span></div></div>
+  <a class="btn w" style="display:block;text-align:center;text-decoration:none;margin-bottom:8px" target="_blank" rel="noopener" href="https://wa.me/${WA_TOKO}?text=${encodeURIComponent(pesan)}">${tombol}</a>
+  <button class="btn2 w" onclick="S.T={no:'${o.no}',ph:'${esc(c.phone)}',r:null,done:false};go('track')">Lacak pesanan</button>`;
+};
 </script></body></html>
