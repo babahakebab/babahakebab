@@ -54,26 +54,26 @@ nav b{right:8px}.how{margin:0;padding-left:20px}.how li{margin:6px 0}.pr s{font-
 .steps{margin:0;padding:0;list-style:none;counter-reset:s}.steps li{display:flex;gap:12px;margin:10px 0}.steps li:before{counter-increment:s;content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:var(--y);color:#1b1410;font-weight:800;display:grid;place-items:center;font-size:13px}
 </style></head><body><div id="app"></div><nav id="nav"></nav><div id="ov"></div><div id="rv"></div><div id="ts"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script>​​
-const  SB_URL = 'https://mmulatsmhgiyphezszqc.supabase.co' , SB_KEY = 'sb_publishable_8IxjWq6G-H9ol0NkkxbTUA_SKcKavQ_' ;
-const  COL = { 'Paket Hemat' : '#b3261e' , 'Kebab' : '#c2410c' , 'Burger' : '#92400e' , 'Hotdog' : '#9a3412' , 'Maryam' : '#7c2d12' , 'Minuman' : '#1e3a5f' } ;
-const  col = c => COL [ c ] || [ '#b3261e' , '#c2410c' , '#92400e' , '#7c2d12' , '#1e3a5f' , '#3f6212' , '#6b21a8' ] [ [ ... c ] . reduce ( ( s , x ) => s + x . charCodeAt ( 0 ) , 0 ) % 7 ] ;
-const  EX = [ [ 'Extra Beef' , 5000 ] , [ 'Extra Mozzarella' , 5000 ] , [ 'Extra Egg' , 5000 ] , [ 'Extra Cheese' , 4000 ] ] , SP = [ 'Tidak pedas' , 'Sedang' , 'Pedas' , 'Extra pedas' ] ;
-const  ST = [ 'Menunggu konfirmasi' , 'Pesanan dikonfirmasi' , 'Sedang diproses' , 'Sedang disiapkan' , 'Siap diambil' , 'Sedang diantar' , 'Pesanan selesai' , 'Pesanan dibatalkan' ] ;
-const  R = n => ' Rp ' + Math.round ( n ) .toLocaleString ( ' id -ID' ) , esc = s => String ( s ) .replace ( /[&<>"]/g , c = > ( { ' &' : '&' , '<' : '<' , '>' : '>' , '"' : '"' } [ c ] ) ) ;
-const  sb = supabase.createClient ( SB_URL , SB_KEY ) ;​​
-const  DAYS = [ 'Minggu' , 'Senin' , 'Selasa' , 'Rabu' , 'Kamis' , 'Jumat' , 'Sabtu' ] , DEF = Array . dari ( { panjang : 7 } , ( ) => ( { buka : '14:00' , tutup : '21:30' , tutup : salah } ) ) ;
-const  DS = { hero : { t : 'Banyak Varian, Banyak Alasan Buat HAHAA!' , s : 'Dari kebab gurih sampai camilan manis, temukan rasa favoritmu di Babaha.' , b : 'Menu Jelajahi' , l : 'menu' , u : '' , n : 'BABaha KEBAB - Dapatkan 'HAHA'mu , img : '' } ,
-detik : [ { id : 'jam' , pada : benar , t : 'Jam operasional' , d : '' } , { id : 'promo' , pada : benar , t : 'Menu promo' , d : '' } , { id : 'fav' , pada : benar , t : 'Pelanggan favorit' , d : '' } , { id : 'menu' , pada : benar , t : 'Menu' , d : '' } , { id : 'rev' , on : true , t : 'Ulasan pelanggan' , d : '' } , { id : 'adv' , on : true , t : 'Kenapa Babaha' , d : '' } , { id : 'how' , on : true , t : 'Cara pemesanan' , d : '' } , { id : 'loc' , on : benar , t : 'Lokasi dan kontak' , d : '' } ] ,
-promoIds : [ ] ,
-adv : [ { i : '🥙' , t : 'Banyak pilihan varian' , d : 'Dari kebab gurih sampai camilan manis.' } , { i : '📱' , t : 'Pesan tanpa daftar' , d : 'Cukup pilih menu dan isi data pesanan.' } , { i : '🛵' , t : 'Delivery dan takeaway' , d : 'Diantar ke rumah atau ambil sendiri.' } ] ,
-caranya : [ { t : 'Pilih menu' , d : 'Atur pedas, ekstra, dan catatan.' } , { t : 'Cek keranjang' , d : 'Lalu isi data pemesan.' } , { t : 'Pilih pengiriman dan pembayaran' , d : 'Delivery atau takeaway; tunai, QRIS, atau transfer.' } , { t : 'Konfirmasi' , d : 'Simpan nomor pesanan untuk pelacak.' } ] ,
-info : { map : '' , ig : '' , dv : '' , tk : '' , bayar : 'Tunai, QRIS, dan transfer bank' } ,
-merek : { tag : 'Dapatkan 'HAHA' Anda , acc : '#ffc43a' , logo : '' } } ;
- 
-
-letD={cats:['Paket Hemat','Kebab','Burger','Hotdog','Maryam','Minuman'],site:DS,rv:[],orders:[],open:true,fee:5000,disc:0,sched:DEF,addr:'',wa:'6285727311319',P:[]};
- wib=()=>{const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Jakarta',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),g=t=>p.find(x=>x.type==t).value;return{d:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday')),m:(+g('hour')%24)*60+(+g('minute'))}};
+<script>
+const SB_URL='https://mmulatsmhgiyphezszqc.supabase.co',SB_KEY='sb_publishable_8IxjWq6G-H9ol0NkkxbTUA_SKcKavQ_';
+const COL={'Paket Hemat':'#b3261e','Kebab':'#c2410c','Burger':'#92400e','Hotdog':'#9a3412','Maryam':'#7c2d12','Minuman':'#1e3a5f'};
+const col=c=>COL[c]||['#b3261e','#c2410c','#92400e','#7c2d12','#1e3a5f','#3f6212','#6b21a8'][[...c].reduce((s,x)=>s+x.charCodeAt(0),0)%7];
+const EX=[['Extra Beef',5000],['Extra Mozzarella',5000],['Extra Egg',5000],['Extra Cheese',4000]],SP=['Tidak pedas','Sedang','Pedas','Extra pedas'];
+const ST=['Menunggu konfirmasi','Pesanan dikonfirmasi','Sedang diproses','Sedang disiapkan','Siap diambil','Sedang diantar','Pesanan selesai','Pesanan dibatalkan'];
+const R=n=>'Rp'+Math.round(n).toLocaleString('id-ID'),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sb=supabase.createClient(SB_URL,SB_KEY);
+const DAYS=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'],DEF=Array.from({length:7},()=>({open:'14:00',close:'21:30',closed:false}));
+const DS={hero:{t:'Banyak Varian, Banyak Alasan Buat HAHAA!',s:'Dari kebab gurih sampai camilan manis, temukan rasa favoritmu di Babaha.',b:'Jelajahi Menu',l:'menu',u:'',n:'BABaha KEBAB - Get Your ’HAHA',img:''},
+secs:[{id:'hours',on:true,t:'Jam operasional',d:''},{id:'promo',on:true,t:'Menu promo',d:''},{id:'fav',on:true,t:'Favorit pelanggan',d:''},{id:'menu',on:true,t:'Menu',d:''},{id:'rev',on:true,t:'Ulasan pelanggan',d:''},{id:'adv',on:true,t:'Kenapa Babaha',d:''},{id:'how',on:true,t:'Cara pemesanan',d:''},{id:'loc',on:true,t:'Lokasi dan kontak',d:''}],
+promoIds:[],
+adv:[{i:'🥙',t:'Banyak pilihan varian',d:'Dari kebab gurih sampai camilan manis.'},{i:'📱',t:'Pesan tanpa daftar',d:'Cukup pilih menu dan isi data pesanan.'},{i:'🛵',t:'Delivery dan takeaway',d:'Diantar ke rumah atau ambil sendiri.'}],
+how:[{t:'Pilih menu',d:'Atur pedas, extra, dan catatan.'},{t:'Cek keranjang',d:'Lalu isi data pemesan.'},{t:'Pilih pengiriman dan pembayaran',d:'Delivery atau takeaway; tunai, QRIS, atau transfer.'},{t:'Konfirmasi',d:'Simpan nomor pesanan untuk melacak.'}],
+info:{maps:'',ig:'',dv:'',tk:'',pay:'Tunai, QRIS, dan transfer bank'},
+brand:{tag:'Get Your ’HAHA',acc:'#ffc43a',logo:''}};
+const mergeSite=s=>({hero:{...DS.hero,...(s.hero||{})},secs:(s.secs||[]).concat(DS.secs.filter(x=>!(s.secs||[]).some(y=>y.id==x.id))),promoIds:s.promoIds||[],adv:s.adv||DS.adv,how:s.how||DS.how,info:{...DS.info,...(s.info||{})},brand:{...DS.brand,...(s.brand||{})}});
+const applyBrand=()=>document.documentElement.style.setProperty('--y',D.site.brand.acc||'#ffc43a');
+let D={cats:['Paket Hemat','Kebab','Burger','Hotdog','Maryam','Minuman'],site:DS,rv:[],orders:[],open:true,fee:5000,disc:0,sched:DEF,addr:'',wa:'6285727311319',P:[]};
+const wib=()=>{const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Jakarta',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),g=t=>p.find(x=>x.type==t).value;return{d:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday')),m:(+g('hour')%24)*60+(+g('minute'))}};
 const tm=s=>{const a=String(s).split(':');return(+a[0])*60+(+a[1]||0)};
 const isOpen=()=>{if(!D.open)return false;const w=wib(),x=D.sched[w.d];if(!x||x.closed)return false;const a=tm(x.open),b=tm(x.close);return b>a?w.m>=a&&w.m<b:(w.m>=a||w.m<b)};
 const pill=()=>{const o=isOpen();return`<span class="pill st-pill ${o?'':'x'}"><i></i>${o?'Buka':'Tutup'}</span>`};
@@ -239,7 +239,9 @@ V.ok = () => {
   <div class="row"><span>Total</span><span class="tot">${R(o.total)}</span></div></div>
   <a class="btn w" style="display:block;text-align:center;text-decoration:none;margin-bottom:8px" target="_blank" rel="noopener" href="https://wa.me/${WA_TOKO}?text=${encodeURIComponent(pesan)}">${tombol}</a>
   <button class="btn2 w" onclick="S.T={no:'${o.no}',ph:'${esc(c.phone)}',r:null,done:false};go('track')">Lacak pesanan</button>`;
-};// Buka WhatsApp otomatis setelah pesanan tersimpan
+};
+
+// Buka WhatsApp otomatis setelah pesanan tersimpan
 const kirimLama = submit;
 submit = async () => {
   const sebelum = S.last;
