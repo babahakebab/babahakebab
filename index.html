@@ -83,6 +83,7 @@ nav button.on{color:var(--y)}nav svg{width:21px;height:21px}nav b{right:calc(50%
 .st{padding:8px 0 8px 17px;font-size:13px}.stars button{border-radius:10px}
 .sdesc{font-size:12px;line-height:1.5;margin:-5px 0 12px}.adv .it{padding:3px 0}.adv .ic{width:34px;height:34px;border-radius:11px;background:#3a2a20;display:grid;place-items:center;font-size:18px}
 .steps li{align-items:center}.steps li:before{width:28px;height:28px;box-shadow:0 3px 8px #ffc53322}
+.pc-order{width:100%;margin-top:7px;padding:9px 12px;border-radius:10px;background:var(--y);color:#1b1410;font-size:12px;font-weight:800;min-height:36px}.pc-order:disabled{background:#51463f;color:#c2b6ac;cursor:not-allowed}.pb{padding-bottom:12px}
 /* Inner navigation for order history and tracking */
 .order-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px;background:#211713;border:1px solid var(--line);border-radius:14px;margin:12px 0 16px}
 .order-tabs button{background:transparent;color:var(--mu);border-radius:10px;padding:10px 8px;font-size:13px}
@@ -126,7 +127,7 @@ const P=id=>D.P.find(p=>p.id==id),unit=it=>P(it.pid).p+it.ex.reduce((s,i)=>s+EX[
 const tot=()=>{const s=sub(),d=Math.round(s*D.disc/100),f=S.C.m=='delivery'?D.fee:0;return{s,d,f,t:s-d+f}};
 const go=v=>{if(v=='hist'||v=='track'){S.orderTab=v;v='orders'}if(v=='orders'&&!S.orderTab)S.orderTab='hist';S.v=v;draw();scrollTo(0,0);if(v=='orders'&&S.orderTab=='hist')loadH()};
 function toast(m){const t=document.getElementById('ts');t.innerHTML='<div class="toast">'+esc(m)+'</div>';setTimeout(()=>t.innerHTML='',2600)}
-function card(p){return`<div class="pc ${p.on&&!p.out?'':'off'}" onclick="openP(${p.id})"><div class="ph" style="background:${col(p.c)}">${pic(p)}${isP(p)?'<span class="sale">PROMO</span>':''}</div><div class="pb"><b>${esc(p.n)}</b><small>${esc(p.d)}</small><span class="pr">${p.out?'Habis':(isP(p)?'<s class="mu">'+R(p.np)+'</s> ':'')+R(p.p)}</span></div></div>`}
+function card(p){const ready=!!(p.on&&!p.out);return`<div class="pc ${ready?'':'off'}" onclick="openP(${p.id})"><div class="ph" style="background:${col(p.c)}">${pic(p)}${isP(p)?'<span class="sale">PROMO</span>':''}</div><div class="pb"><b>${esc(p.n)}</b><small>${esc(p.d)}</small><span class="pr">${p.out?'Habis':(isP(p)?'<s class="mu">'+R(p.np)+'</s> ':'')+R(p.p)}</span><button class="pc-order" ${ready?'':'disabled'} onclick="event.stopPropagation();openP(${p.id})">${ready?'Pesan':'Tidak tersedia'}</button></div></div>`}
 function nav(){const n=S.cart.reduce((s,i)=>s+i.q,0),el=document.getElementById('nav');el.style.display=S.v=='admin'?'none':'flex';
 el.innerHTML=[['home','Beranda'],['menu','Menu'],['cart','Keranjang'],['orders','Pesanan']].map(([v,l])=>`<button class="${S.v==v||(['hist','track'].includes(S.v)&&v=='orders')||(v=='cart'&&['co','rev'].includes(S.v))?'on':''}" onclick="go('${v}')">${svg(v=='orders'?'hist':v)}${l}${v=='cart'&&n?'<b>'+n+'</b>':''}</button>`).join('')}
 function draw(){nav();const a=document.getElementById('app');a.innerHTML=V[S.v]();sheet();rvSheet()}
