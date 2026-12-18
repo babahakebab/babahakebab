@@ -2,7 +2,7 @@
 <html lang="id"><head><meta charset="utf-8"><title>Babaha Kebab</title>
 <meta name="claude:search" content="Aplikasi pemesanan online Babaha Kebab untuk ponsel: pilih kebab, paket, burger, atur pedas dan extra, checkout delivery atau takeaway, lacak pesanan, dan dashboard admin sederhana. Tampilan gelap dengan aksen merah dan kuning.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=Lilita+One&display=swap">
 <style>
 :root{--bg:#17110F;--card:#281D19;--line:#3a2c26;--tx:#F8F3EC;--mu:#b3a698;--y:#FFC533;--r:#92251F;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -78,11 +78,36 @@ input.srch{color:var(--tx)}
 .seg{display:flex;background:var(--card);border-radius:14px;padding:4px;margin:6px 0 14px}.seg button{flex:1;background:none;color:var(--mu);padding:10px}.seg button.on{background:var(--y);color:#1b1410}
 .prog{display:flex;gap:4px;margin-top:6px}.prog i{flex:1;height:6px;border-radius:4px;background:var(--line)}.prog i.on{background:var(--y)}.prog.x i.on{background:var(--r)}
 .ci{display:flex;gap:12px}.ci .cim{width:86px;height:86px;aspect-ratio:auto;flex:none;border-radius:12px;font-size:26px}.cit{flex:1;min-width:0}
-.hbox{display:flex;align-items:stretch;gap:12px;margin:14px 0 0;padding:14px 12px;border-radius:20px;background:linear-gradient(135deg,#7a1d17,#4a0f0c);border:2px solid var(--y);box-shadow:0 0 14px rgba(255,197,51,.55),inset 0 0 12px rgba(255,197,51,.18)}
-.hbox>div{flex:1;min-width:0;display:flex;gap:10px;align-items:center}.hbox .dv{flex:0 0 1px;background:rgba(255,197,51,.45);align-self:stretch}
-.hbox svg{flex:none;width:38px;height:38px;fill:none;stroke:var(--y);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 4px rgba(255,197,51,.7))}
-.hbox .t1{font-size:12px;font-weight:600;line-height:1.25}.hbox .t2{font-size:19px;font-weight:800;color:var(--y);line-height:1.15;margin:2px 0}.hbox .t3{font-size:11px;opacity:.85}
-.hbox .cb{display:inline-block;margin-top:6px;padding:7px 14px;border-radius:99px;background:var(--y);color:#1b1410;font-weight:800;font-size:13px;text-decoration:none}
+.hbox{display:flex;gap:8px;margin:14px 0 0;padding:12px 10px;border-radius:18px;background:linear-gradient(135deg,#7a1d17,#4a0f0c);border:2px solid var(--y);box-shadow:0 0 14px rgba(255,197,51,.55),inset 0 0 12px rgba(255,197,51,.18)}
+.hbox .c{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:4px}.hbox .c.l{flex:1.15}.hbox .c.r{flex:1}
+.hbox .dv{flex:0 0 1px;background:rgba(255,197,51,.45)}
+.hbox .r1{display:flex;align-items:center;gap:6px}
+.hbox svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--y);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 3px rgba(255,197,51,.7))}
+.hbox .t1{font-size:11px;font-weight:600;line-height:1.25}.hbox .l .t1{white-space:nowrap}
+.hbox .t2{font-size:clamp(17px,5.3vw,20px);font-weight:800;color:var(--y);line-height:1.1;white-space:nowrap}.hbox .t2 small{font-size:11px;font-weight:700}
+.hbox .t3{font-size:10px;opacity:.85;white-space:nowrap}
+.hbox .cb{display:block;text-align:center;white-space:nowrap;padding:7px 8px;border-radius:99px;background:var(--y);color:#1b1410;font-weight:800;font-size:12px;text-decoration:none}
+.hd{margin:0 -16px;padding:4px 16px 16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='%23ffffff' fill-opacity='.06'%3E%3Cellipse cx='25' cy='30' rx='9' ry='15' transform='rotate(-35 25 30)'/%3E%3Cellipse cx='85' cy='80' rx='9' ry='15' transform='rotate(40 85 80)'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(180deg,#5a0f0c,#7a1712 65%,#5a0f0c);border-radius:0 0 26px 26px}
+.hdr{display:grid;grid-template-columns:auto 1fr auto;column-gap:10px;align-items:center;padding:10px 0 12px}
+.lg2{grid-row:1/3;width:58px;height:58px;border-radius:50%;object-fit:cover;filter:drop-shadow(0 2px 6px rgba(0,0,0,.4))}
+.bt{font-family:"Lilita One","Bricolage Grotesque",sans-serif;line-height:.95;transform:skewX(-7deg);transform-origin:left bottom;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.bt span{display:block}.bt .a{font-size:28px;color:var(--y)}.bt .k{font-size:25px;color:#fff;margin-left:10px}
+.btag{grid-column:2/4;font-size:11px;color:#fff;line-height:1.2;margin-top:4px}.btag u{text-decoration-color:var(--y);text-underline-offset:3px;text-decoration-thickness:2px}.btag b{color:var(--y);font-weight:600}
+.hact{display:flex;gap:6px;align-items:center;align-self:start}
+.hact button{position:relative;background:none;color:#fff;padding:4px;border-radius:10px;display:grid;place-items:center}
+.hact svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hact b{position:absolute;top:-3px;right:-3px;background:#e11d2e;color:#fff;border-radius:99px;font-size:11px;padding:1px 6px;min-width:19px;text-align:center}
+.hero2{position:relative;overflow:hidden;border-radius:22px;min-height:190px;padding:20px 16px 18px;background:linear-gradient(115deg,#b0302a 0%,#8a1d18 50%,#6a1410 100%);border:1px solid rgba(255,197,51,.3);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.hero2 .hx{position:relative;z-index:2;max-width:58%}
+.hh1{font-family:"Lilita One","Bricolage Grotesque",sans-serif;font-weight:400;font-size:clamp(19px,5.9vw,24px);line-height:1.08;color:#fff;transform:skewX(-7deg);transform-origin:left bottom;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.hh1 .hh{display:inline-block;position:relative;color:var(--y);font-size:1.5em;line-height:1.1;margin-top:2px}
+.hh1 .hh:after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:7px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M2 7 Q50 -1 98 4' stroke='%23FFC533' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.hbtn{display:flex;align-items:center;gap:10px;margin-top:16px}
+.hbtn .lm{display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:99px;font-weight:800;font-size:13px;white-space:nowrap;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.hbtn .lm svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.hbtn .ht{width:26px;height:26px;fill:none;stroke:rgba(255,255,255,.85);stroke-width:1.8;flex:none}
+.himg{position:absolute;z-index:1;right:-24%;bottom:8%;width:72%;height:auto;pointer-events:none;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))}
+.spk{position:absolute;z-index:1;top:14px;right:6%;width:34px;height:26px;fill:none;stroke:var(--y);stroke-width:2.4;stroke-linecap:round}
 nav{background:#120c0a}nav button{font-size:12px}
 .sheet>div{border-radius:22px 22px 0 0}
 </style></head><body><div id="app"></div><nav id="nav"></nav><div id="ov"></div><div id="rv"></div><div id="ts"></div>
@@ -96,7 +121,7 @@ const ST=['Menunggu konfirmasi','Pesanan dikonfirmasi','Sedang diproses','Sedang
 const R=n=>'Rp'+Math.round(n).toLocaleString('id-ID'),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const sb=supabase.createClient(SB_URL,SB_KEY);
 const DAYS=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'],DEF=Array.from({length:7},()=>({open:'14:00',close:'21:30',closed:false}));
-const DS={hero:{t:'Banyak Varian, Banyak Alasan Buat HAHAA!',s:'Dari kebab gurih sampai camilan manis, temukan rasa favoritmu di Babaha.',b:'Jelajahi Menu',l:'menu',u:'',n:'BABaha KEBAB - Get Your ’HAHA',img:''},
+const DS={hero:{t:'Banyak Varian, Banyak Alasan Buat HAHA!',s:'Dari kebab gurih sampai camilan manis, temukan rasa favoritmu di Babaha.',b:'Jelajahi Menu',l:'menu',u:'',n:'BABaha KEBAB - Get Your ’HAHA',img:''},
 secs:[{id:'hours',on:true,t:'Jam operasional',d:''},{id:'promo',on:true,t:'Menu promo',d:''},{id:'fav',on:true,t:'Favorit pelanggan',d:''},{id:'menu',on:true,t:'Menu',d:''},{id:'rev',on:true,t:'Ulasan pelanggan',d:''},{id:'adv',on:true,t:'Kenapa Babaha',d:''},{id:'how',on:true,t:'Cara pemesanan',d:''},{id:'loc',on:true,t:'Lokasi dan kontak',d:''}],
 promoIds:[],
 adv:[{i:'🥙',t:'Banyak pilihan varian',d:'Dari kebab gurih sampai camilan manis.'},{i:'📱',t:'Pesan tanpa daftar',d:'Cukup pilih menu dan isi data pesanan.'},{i:'🛵',t:'Delivery dan takeaway',d:'Diantar ke rumah atau ambil sendiri.'}],
@@ -147,7 +172,7 @@ const logo=()=>`<img class="lg" src="${esc(D.site.brand.logo||'logo.png')}" alt=
 const pic=p=>p.img?'<img src="'+esc(p.img)+'" alt="" loading="lazy">':esc(p.n.replace(/^(Kebab|Burger|Hotdog|Maryam|Paket) /,'')[0]);
 const isP=p=>p.np&&p.np>p.p;
 const cartBtn=()=>{const n=S.cart.reduce((s,i)=>s+i.q,0);return`<button class="cartb" onclick="go('cart')" aria-label="Keranjang">${svg('cart')}${n?'<b>'+n+'</b>':''}</button>`};
-const head=()=>`<div class="top"><div class="brand">${logo()}<div><div class="logo">BABAHA <b>KEBAB</b></div><div class="tag">${esc(D.site.brand.tag)}</div></div></div>${cartBtn()}</div>`;
+const head=()=>{const n=S.cart.reduce((x,i)=>x+i.q,0);return`<div class="hdr"><img class="lg2" src="${esc(D.site.brand.logo||'logo.png')}" alt="Babaha Kebab" onerror="this.style.display='none'"><div class="bt"><span class="a">Babaha</span><span class="k">Kebab</span></div><div class="hact"><button onclick="go('cart')" aria-label="Keranjang">${svg('cart')}${n?'<b>'+n+'</b>':''}</button><button onclick="go('menu')" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div><div class="btag">Kebab enak dengan pilihan <u>varian</u> <b>terbanyak</b></div></div>`};
 const grid=L=>'<div class="grid">'+L.map(card).join('')+'</div>';
 const sec=(t,L)=>L.length?`<h2>${t}</h2>${grid(L)}`:'';
 const dsc=s=>s.d?`<div class="sdesc">${esc(s.d)}</div>`:'';
@@ -162,17 +187,18 @@ const locBox=s=>{const i=D.site.info,mp=i.maps||(D.addr?'https://www.google.com/
 return`<h2>${esc(s.t)}</h2>${dsc(s)}<div class="box"><b>Alamat</b><div class="mu">${D.addr?esc(D.addr):'Alamat belum diatur.'}</div>${[['Delivery',i.dv],['Takeaway',i.tk],['Pembayaran',i.pay]].filter(x=>x[1]).map(x=>`<div style="margin-top:8px"><b>${x[0]}</b><div class="mu">${esc(x[1])}</div></div>`).join('')}<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">${mp?`<a class="btn btn2 sm" style="text-decoration:none;display:inline-block" href="${esc(mp)}" target="_blank" rel="noopener">Buka di Maps</a>`:''}<a class="btn sm" style="text-decoration:none;display:inline-block" href="https://wa.me/${D.wa}" target="_blank" rel="noopener">WhatsApp ${esc(D.wa)}</a>${i.ig?`<a class="btn btn2 sm" style="text-decoration:none;display:inline-block" href="${esc(i.ig)}" target="_blank" rel="noopener">Instagram</a>`:''}</div></div>`};
 const heroGo=()=>{const h=D.site.hero;if(h.l=='wa')open('https://wa.me/'+D.wa);else if(h.l=='url'&&h.u)open(h.u,'_blank');else go('menu')};
 const feat=()=>{const a=[...promoL(),...favL(),...D.P.filter(p=>p.on)].find(p=>p.img);return a?a.img:''};
-const heroBox=()=>{const h=D.site.hero,fi=h.img?'':feat();return`<div class="hero ${h.img?'im':''}" ${h.img?`style="background-image:linear-gradient(rgba(20,8,6,.55),rgba(20,8,6,.7)),url('${esc(h.img)}')"`:''}><div class="tx"><h1>${esc(h.t)}</h1><p>${esc(h.s)}</p><button onclick="heroGo()">${esc(h.b)} →</button>${h.n?`<div class="note">${esc(h.n)}</div>`:''}</div>${fi?`<img class="hi" src="${esc(fi)}" alt="">`:''}</div>`};
+const heroT=t=>esc(t).replace(/HAHA+/gi,'HAHA').replace(/,\s+/,',<br>').replace(/\s+(Buat\s)/i,'<br>$1').replace(/(HAHA!?)/,'<span class="hh">$1</span>');
+const heroBox=()=>{const h=D.site.hero;return`<div class="hero2"><svg class="spk" viewBox="0 0 34 26"><path d="M4 22l6-8M14 14l3-11M24 12l8-6"/></svg><div class="hx"><h1 class="hh1">${heroT(h.t)}</h1><div class="hbtn"><button class="lm" onclick="heroGo()">Lihat Menu <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><svg class="ht" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.600-7 10-7 10z"/></svg></div></div><img class="himg" src="${esc(h.img||'hero-kebab.png')}" alt=""></div>`};
 const bigCard=p=>`<div class="pcb pc" onclick="openP(${p.id})"><div class="ph" style="background:${col(p.c)}">${pic(p)}<span class="sale">PROMO</span></div><div class="pb"><b style="font-size:16px">${esc(p.n)}</b><small>${esc(p.d)}</small><div class="pf"><span><s class="mu">${R(p.np)}</s><br><span class="pr big2">${R(p.p)}</span></span><button class="ord" onclick="event.stopPropagation();openP(${p.id})">Pesan</button></div></div></div>`;
 const secPromo=s=>{const L=promoL().slice(0,3);return L.length?`<h2>${esc(s.t)}</h2>${dsc(s)}<div class="hs">${L.map(bigCard).join('')}</div>`:''};
 const catTiles=()=>`<div class="chips">${D.cats.map(c=>`<button onclick="S.cat='${esc(c)}';go('menu')">${esc(c)}</button>`).join('')}</div>`;
 const menuHome=s=>{const L=D.P.filter(p=>p.on);return`<h2>${esc(s.t)}</h2>${dsc(s)}<div class="srch" onclick="go('menu',1)">Cari menu...</div>${catTiles()}<div style="margin-top:14px">${grid(L.slice(0,6))}</div>${L.length>6?`<button class="btn2 w" onclick="S.cat='Semua';go('menu')">Lihat semua menu (${L.length})</button>`:''}`};
 const SEC={hours:s=>hoursBox(s),promo:s=>secPromo(s),fav:s=>secFav(s,favL()),menu:s=>menuHome(s),rev:s=>rvBox(s),adv:s=>advBox(s),how:s=>howBox(s),loc:s=>locBox(s)};
-V.home=()=>`${head()}${heroBox()}${D.site.secs.filter(s=>s.on&&SEC[s.id]).map(s=>SEC[s.id](s)).join('')}`;
+V.home=()=>{const L=D.site.secs.filter(x=>x.on&&SEC[x.id]),f=L[0]&&L[0].id=='hours'?L[0]:null;return`<div class="hd">${head()}${heroBox()}${f?SEC.hours(f):''}</div>${L.slice(f?1:0).map(x=>SEC[x.id](x)).join('')}`};
 const MON=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
 const todayWIB=()=>{const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Jakarta',day:'numeric',month:'numeric',year:'numeric'}).formatToParts(new Date()),g=t=>+p.find(x=>x.type==t).value;return g('day')+' '+MON[g('month')-1]+' '+g('year')};
 const hoursBox=s=>{const w=wib(),x=D.sched[w.d]||{closed:true},hr=x.closed?'Libur':x.open.replace(':','.')+' - '+x.close.replace(':','.')+' WIB';
-return`<div class="hbox"><div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l3.5 2"/></svg><div><div class="t1">${DAYS[w.d]} ${todayWIB()}</div><div class="t2">${hr}</div></div></div><span class="dv"></span><div><svg viewBox="0 0 24 24"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2z"/></svg><div><div class="t1">Pemesanan di luar jam operasional</div><div class="t3">Boleh coba hubungi kami</div><a class="cb" href="https://wa.me/${D.wa}" target="_blank" rel="noopener">Chat Sekarang →</a></div></div></div>`};
+return`<div class="hbox"><div class="c l"><div class="r1"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l3.5 2"/></svg><span class="t1">${DAYS[w.d]} ${todayWIB()}</span></div><div class="t2">${x.closed?'Libur':x.open.replace(':','.')+' - '+x.close.replace(':','.')+'<small> WIB</small>'}</div></div><span class="dv"></span><div class="c r"><div class="r1"><svg viewBox="0 0 24 24"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2z"/></svg><span class="t1">Pemesanan di luar jam operasional</span></div><div class="t3">Boleh coba hubungi kami</div><a class="cb" href="https://wa.me/${D.wa}" target="_blank" rel="noopener">Chat Sekarang →</a></div></div>`};
 function mgrid(){const q=(S.mq||'').trim().toLowerCase(),L=D.P.filter(p=>p.on&&(S.cat=='Semua'||p.c==S.cat)&&(!q||p.n.toLowerCase().includes(q)||String(p.d||'').toLowerCase().includes(q)));return L.length?grid(L):'<div class="box mu">Menu tidak ditemukan.</div>'}
 V.menu=()=>`<div class="top" style="padding-bottom:6px"><h2 style="margin:0;font-size:26px">Menu</h2>${cartBtn()}</div><input id="msq" class="srch" placeholder="Cari menu..." value="${esc(S.mq||'')}" oninput="S.mq=this.value;document.getElementById('mg').innerHTML=mgrid()"><div class="chips">${['Semua',...D.cats].map(c=>`<button class="${S.cat==c?'on':''}" onclick="S.cat='${esc(c)}';draw()">${esc(c)}</button>`).join('')}</div><div id="mg" style="margin-top:12px">${mgrid()}</div>`;
 const HK='bb-hist';
