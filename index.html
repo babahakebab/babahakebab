@@ -114,6 +114,41 @@ nav button.on{color:var(--y)}nav svg{width:21px;height:21px}nav b{right:calc(50%
 @media(min-width:520px){#app{padding-left:20px;padding-right:20px}.grid{gap:14px}.pb{padding:13px 14px 15px}.pb>b{font-size:15px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
 
+
+/* Homepage finishing touches: operational highlight and contact ending */
+
+.hero-home{display:flex;align-items:center;min-height:220px;padding:22px 18px;isolation:isolate}
+.hero-home .hero-copy{position:relative;z-index:2;width:68%;max-width:390px}
+.hero-home .hero-food{position:absolute;z-index:1;right:-7px;bottom:0;width:43%;height:100%;display:flex;align-items:center;justify-content:flex-end;pointer-events:none}
+.hero-home .hero-food:before{content:"";position:absolute;inset:12% 0 0 0;border-radius:50%;background:#ffbd3b20;filter:blur(12px)}
+.hero-home .hero-food img{position:relative;width:100%;height:86%;object-fit:contain;filter:drop-shadow(0 12px 13px #16080499);transform:rotate(-7deg)}
+.hero-home h1{font-size:clamp(25px,6vw,33px);max-width:360px}.hero-home p{max-width:300px}
+@media(max-width:390px){.hero-home{min-height:210px;padding:19px 15px}.hero-home .hero-copy{width:72%}.hero-home .hero-food{right:-22px;width:45%;opacity:.88}.hero-home h1{font-size:25px}.hero-home p{font-size:12px;max-width:220px}}
+
+.hours-feature{position:relative;overflow:hidden;display:grid;grid-template-columns:1.15fr .85fr;gap:0;margin:14px 0 22px;padding:16px;border:1px solid #d99b27;border-radius:22px;background:linear-gradient(120deg,#3a1d16 0%,#241510 58%,#351812 100%);box-shadow:0 0 0 1px #ffc53322,0 8px 25px #0005}
+.hours-feature:before{content:"";position:absolute;inset:-60% auto auto -15%;width:210px;height:210px;border-radius:50%;background:#ffc5330c;pointer-events:none}
+.hours-main,.hours-contact{position:relative;display:flex;align-items:center;gap:12px;min-width:0}
+.hours-main{padding:2px 15px 2px 1px}
+.hours-contact{padding:2px 0 2px 16px;border-left:1px solid #9d6e2d}
+.hours-icon,.hours-wa{width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;color:#28170d;background:linear-gradient(145deg,#ffdf76,#ffb91f);font-size:27px;font-weight:800;box-shadow:0 0 18px #ffc53330}
+.hours-kicker{font-size:10px;letter-spacing:1.1px;font-weight:800;color:#ffe2a0}
+.hours-title{font-size:17px;line-height:1.22;font-weight:800;margin:3px 0 5px;color:#fff4e6}
+.hours-title strong{color:var(--y);white-space:nowrap}
+.hours-sub{font-size:11px;color:#d8c4b4}.hours-sub b{color:#fff1df}
+.hours-wa{width:38px;height:38px;font-size:21px;background:#3d281b;color:var(--y);border:1px solid #79532b;box-shadow:none}
+.hours-contact-copy{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0}
+.hours-contact-copy b{font-size:13px;color:#fff2df}.hours-contact-copy span{font-size:11px;line-height:1.35;color:#cdb8a8}
+.hours-contact-copy a{display:inline-flex;margin-top:5px;padding:7px 12px;border-radius:99px;background:var(--y);color:#24150e;text-decoration:none;font-size:11px;font-weight:800}
+.hours-details{grid-column:1/-1;border-top:1px solid #63442a;margin-top:13px;padding-top:10px;font-size:12px;color:#d5c2b1}
+.hours-details summary{cursor:pointer;font-weight:700;color:#f5d58b}.hours-details .today{color:var(--y);font-weight:800}
+.contact-section{margin-top:28px;padding-bottom:22px}.contact-card{padding:17px;border:1px solid #4a3429;border-radius:19px;background:linear-gradient(145deg,#2d211b,#211713);box-shadow:0 7px 22px #0003}
+.contact-address{display:flex;align-items:flex-start;gap:11px;padding-bottom:13px;border-bottom:1px solid var(--line)}
+.contact-icon{width:36px;height:36px;flex:none;border-radius:12px;background:#49301d;color:var(--y);display:grid;place-items:center;font-size:24px}
+.contact-address b,.contact-detail b{display:block;font-size:13px;margin-bottom:3px}.contact-address .mu,.contact-detail .mu{font-size:12px;line-height:1.45}
+.contact-detail{display:flex;justify-content:space-between;gap:14px;padding-top:10px}.contact-detail .mu{text-align:right}
+.contact-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.contact-actions a{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+@media(max-width:390px){.hours-feature{grid-template-columns:1fr;padding:14px}.hours-main{padding:0 0 12px}.hours-contact{border-left:0;border-top:1px solid #9d6e2d;padding:12px 0 0}.hours-icon{width:42px;height:42px}.hours-title{font-size:16px}}
+
 </style></head><body><div id="app"></div><nav id="nav"></nav><div id="ov"></div><div id="rv"></div><div id="ts"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
@@ -130,7 +165,7 @@ secs:[{id:'hours',on:true,t:'Jam operasional',d:''},{id:'promo',on:true,t:'Menu 
 promoIds:[],
 adv:[{i:'🥙',t:'Banyak pilihan varian',d:'Dari kebab gurih sampai camilan manis.'},{i:'📱',t:'Pesan tanpa daftar',d:'Cukup pilih menu dan isi data pesanan.'},{i:'🛵',t:'Delivery dan takeaway',d:'Diantar ke rumah atau ambil sendiri.'}],
 how:[{t:'Pilih menu',d:'Atur pedas, extra, dan catatan.'},{t:'Cek keranjang',d:'Lalu isi data pemesan.'},{t:'Pilih pengiriman dan pembayaran',d:'Delivery atau takeaway; tunai, QRIS, atau transfer.'},{t:'Konfirmasi',d:'Simpan nomor pesanan untuk melacak.'}],
-info:{maps:'',ig:'',dv:'',tk:'',pay:'Tunai, QRIS, dan transfer bank'},
+info:{maps:'',ig:'https://www.instagram.com/babahakebab/',dv:'',tk:'',pay:'Tunai, QRIS, dan transfer bank'},
 brand:{tag:'Get Your ’HAHA',acc:'#ffc43a',logo:''}};
 const mergeSite=s=>({hero:{...DS.hero,...(s.hero||{})},secs:(s.secs||[]).concat(DS.secs.filter(x=>!(s.secs||[]).some(y=>y.id==x.id))),promoIds:s.promoIds||[],adv:s.adv||DS.adv,how:s.how||DS.how,info:{...DS.info,...(s.info||{})},brand:{...DS.brand,...(s.brand||{})}});
 const applyBrand=()=>document.documentElement.style.setProperty('--y',D.site.brand.acc||'#ffc43a');
@@ -192,14 +227,14 @@ const promoL=()=>{const L=D.P.filter(p=>p.on&&isP(p)),k=L.filter(p=>(D.site.prom
 const favL=()=>D.P.filter(p=>p.on&&p.best);
 const advBox=s=>D.site.adv.length?`<h2>${esc(s.t)}</h2>${dsc(s)}<div class="box adv">${D.site.adv.map(a=>`<div class="it"><div class="ic">${esc(a.i)}</div><div><b>${esc(a.t)}</b><div class="mu">${esc(a.d)}</div></div></div>`).join('')}</div>`:'';
 const howBox=s=>D.site.how.length?`<h2>${esc(s.t)}</h2>${dsc(s)}<div class="box"><ol class="steps">${D.site.how.map(a=>`<li><div><b>${esc(a.t)}</b><div class="mu">${esc(a.d)}</div></div></li>`).join('')}</ol></div>`:'';
-const locBox=s=>{const i=D.site.info,mp=i.maps||(D.addr?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(D.addr):'');
-return`<h2>${esc(s.t)}</h2>${dsc(s)}<div class="box"><b>Alamat</b><div class="mu">${D.addr?esc(D.addr):'Alamat belum diatur.'}</div>${[['Delivery',i.dv],['Takeaway',i.tk],['Pembayaran',i.pay]].filter(x=>x[1]).map(x=>`<div style="margin-top:8px"><b>${x[0]}</b><div class="mu">${esc(x[1])}</div></div>`).join('')}<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">${mp?`<a class="btn btn2 sm" style="text-decoration:none;display:inline-block" href="${esc(mp)}" target="_blank" rel="noopener">Buka di Maps</a>`:''}<a class="btn sm" style="text-decoration:none;display:inline-block" href="https://wa.me/${D.wa}" target="_blank" rel="noopener">WhatsApp ${esc(D.wa)}</a>${i.ig?`<a class="btn btn2 sm" style="text-decoration:none;display:inline-block" href="${esc(i.ig)}" target="_blank" rel="noopener">Instagram</a>`:''}</div></div>`};
+const locBox=s=>{const i=D.site.info,mp=i.maps||(D.addr?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(D.addr):''),ig=i.ig||'https://www.instagram.com/babahakebab/';
+return`<section class="contact-section"><h2>${esc(s.t)}</h2>${dsc(s)}<div class="contact-card"><div class="contact-address"><span class="contact-icon">⌖</span><div><b>Temukan Babaha</b><div class="mu">${D.addr?esc(D.addr):'Alamat belum diatur.'}</div></div></div>${[['Delivery',i.dv],['Takeaway',i.tk],['Pembayaran',i.pay]].filter(x=>x[1]).map(x=>`<div class="contact-detail"><b>${x[0]}</b><span class="mu">${esc(x[1])}</span></div>`).join('')}<div class="contact-actions">${mp?`<a class="btn btn2 sm" href="${esc(mp)}" target="_blank" rel="noopener">Buka di Maps ↗</a>`:''}<a class="btn sm" href="https://wa.me/${D.wa}" target="_blank" rel="noopener">WhatsApp Kami ↗</a><a class="btn btn2 sm" href="${esc(ig)}" target="_blank" rel="noopener">Instagram @babahakebab ↗</a></div></div></section>`};
 const heroGo=()=>{const h=D.site.hero;if(h.l=='wa')open('https://wa.me/'+D.wa);else if(h.l=='url'&&h.u)open(h.u,'_blank');else go('menu')};
-const heroBox=()=>{const h=D.site.hero;return`<div class="hero ${h.img?'im':''}" ${h.img?`style="background-image:linear-gradient(rgba(20,8,6,.55),rgba(20,8,6,.7)),url('${esc(h.img)}')"`:''}><h1>${esc(h.t)}</h1><p>${esc(h.s)}</p><button onclick="heroGo()">${esc(h.b)} →</button>${h.n?`<div class="note">${esc(h.n)}</div>`:''}</div>`};
+const heroBox=()=>{const h=D.site.hero,fp=D.P.find(p=>p.on&&p.img);return`<div class="hero hero-home ${h.img?'im':''}" ${h.img?`style="background-image:linear-gradient(90deg,rgba(75,15,13,.96),rgba(75,15,13,.72)),url('${esc(h.img)}')"`:''}><div class="hero-copy"><h1>${esc(h.t)}</h1><p>${esc(h.s)}</p><button onclick="heroGo()">${esc(h.b)} →</button>${h.n?`<div class="note">${esc(h.n)}</div>`:''}</div>${!h.img&&fp?`<div class="hero-food"><img src="${esc(fp.img)}" alt="${esc(fp.n)}" loading="eager"></div>`:''}</div>`};
 const SEC={hours:s=>hoursBox(s),promo:s=>secP(s,promoL()),fav:s=>secP(s,favL()),menu:s=>`<h2>${esc(s.t)}</h2>${dsc(s)}${menuBlock(1)}`,rev:s=>rvBox(s),adv:s=>advBox(s),how:s=>howBox(s),loc:s=>locBox(s)};
 V.home=()=>`${head()}${heroBox()}${D.site.secs.filter(s=>s.on&&SEC[s.id]).map(s=>SEC[s.id](s)).join('')}`;
-const hoursBox=s=>{const w=wib(),x=D.sched[w.d]||{closed:true},f=y=>y.closed?'Libur':y.open.replace(':','.')+' - '+y.close.replace(':','.')+' WIB';
-return`<div class="box"><b>${esc(s.t)}</b>${s.d?`<div class="mu">${esc(s.d)}</div>`:''}<div style="margin-top:6px">Hari ini, ${DAYS[w.d]}: <b>${f(x)}</b></div><details style="margin-top:8px"><summary class="mu" style="cursor:pointer">Lihat semua hari</summary>${DAYS.map((n,i)=>`<div class="row ${i==w.d?'':'mu'}" style="padding:3px 0"><span>${n}</span><span>${f(D.sched[i]||{closed:true})}</span></div>`).join('')}</details></div>`};
+const hoursBox=s=>{const w=wib(),x=D.sched[w.d]||{closed:true},f=y=>y.closed?'Libur':y.open.replace(':','.')+' – '+y.close.replace(':','.')+' WIB';
+return`<section class="hours-feature"><div class="hours-main"><div class="hours-icon">◷</div><div class="hours-copy"><div class="hours-kicker">INFO OPERASIONAL</div><div class="hours-title">Jam utama mulai sekitar <strong>14.00 WIB</strong></div><div class="hours-sub">Hari ini, ${DAYS[w.d]}: <b>${f(x)}</b></div></div></div><div class="hours-contact"><div class="hours-wa">☏</div><div class="hours-contact-copy"><b>Di luar jam utama?</b><span>Boleh coba hubungi kami. Pesanan menyesuaikan ketersediaan.</span><a href="https://wa.me/${D.wa}?text=${encodeURIComponent('Halo Babaha, apakah bisa menerima pesanan sekarang?')}" target="_blank" rel="noopener">Chat Sekarang ↗</a></div></div><details class="hours-details"><summary>Lihat jadwal mingguan</summary>${DAYS.map((n,i)=>`<div class="row ${i==w.d?'today':''}" style="padding:5px 0"><span>${n}${i==w.d?' · Hari ini':''}</span><span>${f(D.sched[i]||{closed:true})}</span></div>`).join('')}</details></section>`};
 V.menu=()=>`${head()}<h2 style="margin-top:6px">Menu</h2>${menuBlock()}`;
 const HK='bb-hist';
 const hget=()=>{try{return JSON.parse(localStorage.getItem(HK))||[]}catch(e){return[]}};
