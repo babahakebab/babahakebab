@@ -88,6 +88,29 @@ nav button.on{color:var(--y)}nav svg{width:21px;height:21px}nav b{right:calc(50%
 .order-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px;background:#211713;border:1px solid var(--line);border-radius:14px;margin:12px 0 16px}
 .order-tabs button{background:transparent;color:var(--mu);border-radius:10px;padding:10px 8px;font-size:13px}
 .order-tabs button.on{background:var(--y);color:#1b1410;box-shadow:0 3px 10px #0002}
+
+/* Pesanan: ringkas, jelas, dan mudah dipantau */
+.order-tabs{margin:14px 0 18px}
+.order-card{background:linear-gradient(145deg,#2b201b,#211713);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 8px 22px #0002}
+.order-card .order-meta{color:var(--mu);font-size:12px;margin-top:5px}
+.order-status{display:inline-flex;align-items:center;border:1px solid #59442e;border-radius:999px;padding:7px 11px;font-size:12px;font-weight:700;color:var(--y);background:#302219}
+.order-total{font-size:20px;font-weight:850;letter-spacing:-.3px}
+.order-progress{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;margin:19px 0 16px}
+.order-step{position:relative;text-align:center;color:var(--mu);font-size:10px;line-height:1.3;padding-top:27px;overflow-wrap:anywhere}
+.order-step:before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:19px;height:19px;border-radius:50%;border:2px solid #665044;background:#211713;z-index:2}
+.order-step:after{content:'';position:absolute;top:9px;left:calc(50% + 11px);width:calc(100% - 18px);height:3px;background:#514036}
+.order-step:last-child:after{display:none}
+.order-step.done{color:#f7d36a}
+.order-step.done:before{background:var(--y);border-color:var(--y);box-shadow:0 0 0 3px #ffc53320}
+.order-step.done:after{background:var(--y)}
+.order-step.current{color:var(--y);font-weight:800}
+.order-step.current:before{background:var(--y);border-color:var(--y);box-shadow:0 0 0 5px #ffc53324}
+.order-actions{display:flex;gap:8px;align-items:center;margin-top:14px}
+.order-actions button{flex:1}
+.order-history-item{background:#281d19;border:1px solid var(--line);border-radius:16px;padding:15px;margin:10px 0}
+.order-empty{padding:24px 18px;text-align:center;border:1px dashed #5a4438;border-radius:16px;color:var(--mu);background:#241a16}
+.order-empty .empty-icon{font-size:30px;margin-bottom:8px}
+
 @media(min-width:520px){#app{padding-left:20px;padding-right:20px}.grid{gap:14px}.pb{padding:13px 14px 15px}.pb>b{font-size:15px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
 
@@ -125,7 +148,13 @@ draw();loadRV()}
 let S={v:'home',cat:'Semua',cart:[],M:null,C:{m:'delivery',pay:'cash',name:'',phone:'',addr:'',land:'',kec:'',note:'',time:'',proof:''},T:{no:'',ph:'',r:null,done:false},last:null};
 const P=id=>D.P.find(p=>p.id==id),unit=it=>P(it.pid).p+it.ex.reduce((s,i)=>s+EX[i][1],0),sub=()=>S.cart.reduce((s,it)=>s+unit(it)*it.q,0);
 const tot=()=>{const s=sub(),d=Math.round(s*D.disc/100),f=S.C.m=='delivery'?D.fee:0;return{s,d,f,t:s-d+f}};
-const go=v=>{if(v=='hist'||v=='track'){S.orderTab=v;v='orders'}if(v=='orders'&&!S.orderTab)S.orderTab='hist';S.v=v;draw();scrollTo(0,0);if(v=='orders'&&S.orderTab=='hist')loadH()};
+const go=v=>{
+if(v=='hist'){S.orderTab='hist';v='orders'}
+if(v=='track'){S.orderTab='active';S.showTrack=true;v='orders'}
+if(v=='orders'&&!S.orderTab)S.orderTab='active';
+S.v=v;draw();scrollTo(0,0);
+if(v=='orders'&&S.H===undefined)loadH()
+};
 function toast(m){const t=document.getElementById('ts');t.innerHTML='<div class="toast">'+esc(m)+'</div>';setTimeout(()=>t.innerHTML='',2600)}
 function card(p){const ready=!!(p.on&&!p.out);return`<div class="pc ${ready?'':'off'}" onclick="openP(${p.id})"><div class="ph" style="background:${col(p.c)}">${pic(p)}${isP(p)?'<span class="sale">PROMO</span>':''}</div><div class="pb"><b>${esc(p.n)}</b><small>${esc(p.d)}</small><span class="pr">${p.out?'Habis':(isP(p)?'<s class="mu">'+R(p.np)+'</s> ':'')+R(p.p)}</span><button class="pc-order" ${ready?'':'disabled'} onclick="event.stopPropagation();openP(${p.id})">${ready?'Pesan':'Tidak tersedia'}</button></div></div>`}
 function nav(){const n=S.cart.reduce((s,i)=>s+i.q,0),el=document.getElementById('nav');el.style.display=S.v=='admin'?'none':'flex';
@@ -176,9 +205,14 @@ const HK='bb-hist';
 const hget=()=>{try{return JSON.parse(localStorage.getItem(HK))||[]}catch(e){return[]}};
 const hadd=(no,ph)=>{try{const h=hget().filter(x=>x.no!=no);h.unshift({no,ph});localStorage.setItem(HK,JSON.stringify(h.slice(0,20)))}catch(e){}};
 async function loadH(){S.H=null;draw();const rs=await Promise.all(hget().map(x=>sb.rpc('track_order',{p_no:x.no,p_phone:x.ph})));S.H=rs.map(r=>r.data&&r.data[0]?mapO(r.data[0]):null).filter(Boolean);draw()}
-V.hist=()=>{const H=S.H;let b;if(!H)b='<div class="box mu">Memuat riwayat...</div>';else if(!H.length)b='<div class="box mu">Belum ada riwayat pesanan di HP ini. Riwayat muncul setelah kamu memesan.</div>';
-else b=H.map((o,i)=>`<div class="box"><div class="row"><b>${o.no}</b><span class="pill">${ST[o.st]}</span></div><div class="mu">${new Date(o.at).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})}</div><div style="margin:8px 0">${o.items.map(i=>i.q+'× '+esc(i.n)).join(', ')}</div><div class="row"><span class="tot">${R(o.total)}</span><button class="btn2 sm" onclick="S.T={no:'${o.no}',ph:'',r:S.H[${i}],done:true};go('track')">Lacak</button></div>${rvBtn(o,i)}</div>`).join('')+'<div class="mu" style="font-size:12px">Riwayat tersimpan di HP ini saja.</div>';
-return`<h2>Riwayat pesanan</h2>${b}`};
+V.hist=()=>{const H=S.H;let b;
+if(H===null||H===undefined)b='<div class="box mu">Memuat riwayat pesanan...</div>';
+else {
+const old=H.filter(o=>Number(o.st)==6||Number(o.st)==7);
+if(!old.length)b='<div class="order-empty"><div class="empty-icon">🧾</div><b>Belum ada pesanan selesai</b><div style="margin-top:6px">Pesanan yang sudah selesai atau dibatalkan akan tersimpan di sini.</div></div>';
+else b=old.map((o,i)=>{const hi=H.indexOf(o);return `<div class="order-history-item"><div class="row"><b>${esc(o.no)}</b><span class="pill">${esc(ST[Number(o.st)]||'Selesai')}</span></div><div class="order-meta">${new Date(o.at).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})}</div><div style="margin:10px 0">${o.items.map(it=>it.q+'× '+esc(it.n)).join(', ')}</div><div class="row"><span class="order-total">${R(o.total)}</span><button class="btn2 sm" onclick="S.T={no:'${esc(o.no)}',ph:'${esc(o.c.phone||'')}',r:S.H[${hi}],done:true};S.showTrack=true;S.orderTab='active';draw()">Detail</button></div>${rvBtn(o,hi)}</div>`}).join('');
+}
+return b};
 const shrink=(f,max=1000)=>new Promise(res=>{const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>res(b||f),'image/jpeg',.85)};im.onerror=()=>res(f);im.src=u});
 const stars=n=>'<span style="color:var(--y);letter-spacing:1px">'+'★'.repeat(n)+'<span style="color:var(--line)">'+'★'.repeat(5-n)+'</span></span>';
 const rvUrl=p=>sb.storage.from('reviews').getPublicUrl(p).data.publicUrl;
@@ -229,6 +263,40 @@ async function find(){const T=S.T;const r=await sb.rpc('track_order',{p_no:T.no.
 V.track=()=>{const T=S.T,o=T.r;let h=`<h2>Lacak pesanan</h2><label>Nomor pesanan</label><input value="${esc(T.no)}" oninput="S.T.no=this.value"><label>Nomor HP</label><input inputmode="tel" value="${esc(T.ph)}" oninput="S.T.ph=this.value"><button class="w" onclick="find()">Cek status</button>`;
 if(T.done&&!o)h+=`<div class="box mu" style="margin-top:12px">Pesanan tidak ditemukan. Periksa nomor pesanan dan nomor HP.</div>`;
 if(o){const flow=o.st==7?[0,7]:[0,1,2,3,o.c.m=='delivery'?5:4,6];h+=`<div class="box" style="margin-top:14px"><b>${o.no}</b> · ${R(o.total)}<div style="margin-top:10px">${flow.map(i=>`<div class="st ${i<o.st&&o.st!=7?'d':''} ${i==o.st?'n':''}">${ST[i]}</div>`).join('')}</div></div><div style="margin-top:12px">${rvBtn(o,'T')}</div>`}return h};
-V.orders=()=>`<h2 style="margin-top:8px">Pesanan Saya</h2><div class="order-tabs"><button class="${(S.orderTab||'hist')=='hist'?'on':''}" onclick="S.orderTab='hist';go('orders')">Riwayat</button><button class="${S.orderTab=='track'?'on':''}" onclick="S.orderTab='track';go('orders')">Lacak Pesanan</button></div>${S.orderTab=='track'?V.track():V.hist()}`;
+function orderProgress(o){
+const st=Number(o.st);
+if(st===7)return '<div class="order-empty" style="padding:12px;margin-top:12px;color:#e8a39a;border-style:solid;border-color:#743b34">Pesanan ini dibatalkan.</div>';
+const labels=['Diterima','Dikonfirmasi','Disiapkan',o.c.m=='delivery'?'Diantar':'Siap diambil','Selesai'];
+const stage=st===0?0:st===1?1:(st===2||st===3)?2:(st===4||st===5)?3:4;
+return '<div class="order-progress">'+labels.map((label,i)=>'<div class="order-step '+(i<stage?'done':i===stage?'current':'')+'">'+label+'</div>').join('')+'</div>';
+}
+function showOrderTrack(i){
+const o=S.H[i];S.T={no:o.no,ph:o.c.phone||'',r:o,done:true};S.showTrack=true;draw();
+}
+V.orders=()=>{
+const H=S.H,active=(H||[]).filter(o=>Number(o.st)!==6&&Number(o.st)!==7);
+const tab=S.orderTab||'active';
+let body='';
+if(tab==='hist')body=V.hist();
+else if(H===null||H===undefined)body='<div class="box mu">Memuat pesanan...</div>';
+else if(!active.length)body='<div class="order-empty"><div class="empty-icon">🥙</div><b>Belum ada pesanan yang berlangsung</b><div style="margin-top:6px">Pesanan aktifmu akan tampil di sini setelah checkout.</div><button class="btn2 w" style="margin-top:14px" onclick="go(\'menu\')">Jelajahi menu</button></div>';
+else body=active.map(o=>{
+const idx=H.indexOf(o);
+return `<div class="order-card">
+<div class="row" style="align-items:flex-start;gap:8px"><div style="min-width:0"><b>${esc(o.no)}</b><div class="order-meta">${new Date(o.at).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})} · ${o.items.reduce((n,it)=>n+Number(it.q||0),0)} item</div></div><span class="order-status">${esc(ST[Number(o.st)]||'Diproses')}</span></div>
+<div style="margin:13px 0 10px;font-size:13px;color:var(--mu)">${o.items.map(it=>it.q+'× '+esc(it.n)).join(', ')}</div>
+${orderProgress(o)}
+<div class="row" style="padding-top:10px;border-top:1px solid var(--line)"><span class="mu" style="font-size:12px">Total pesanan</span><b class="order-total">${R(o.total)}</b></div>
+<div class="order-actions"><button class="w" onclick="showOrderTrack(${idx})">Lacak Pesanan</button></div>
+</div>`;
+}).join('');
+return `<h2 style="margin-top:8px">Pesanan Saya</h2>
+<div class="order-tabs">
+<button class="${tab==='active'?'on':''}" onclick="S.orderTab='active';S.showTrack=false;draw()">Berlangsung</button>
+<button class="${tab==='hist'?'on':''}" onclick="S.orderTab='hist';S.showTrack=false;draw()">Riwayat</button>
+</div>
+${tab==='active'&&S.showTrack?`<div class="order-card"><div class="row"><b>Detail pelacakan</b><button class="btn2 sm" onclick="S.showTrack=false;draw()">Tutup</button></div>${V.track()}</div>`:''}
+${body}`;
+};
 draw();load();setInterval(()=>document.querySelectorAll('.st-pill').forEach(e=>e.outerHTML=pill()),60000);
 </script></body></html>
