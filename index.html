@@ -53,6 +53,43 @@ nav b{right:8px}.how{margin:0;padding-left:20px}.how li{margin:6px 0}.pr s{font-
 .adv{display:grid;gap:12px}.adv .it{display:flex;gap:12px;align-items:flex-start}.adv .ic{font-size:22px;line-height:1.2;flex:none}
 .sdesc{color:var(--mu);margin:-6px 0 12px}.hero.im{background-size:cover;background-position:center}
 .steps{margin:0;padding:0;list-style:none;counter-reset:s}.steps li{display:flex;gap:12px;margin:10px 0}.steps li:before{counter-increment:s;content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:var(--y);color:#1b1410;font-weight:800;display:grid;place-items:center;font-size:13px}
+
+/* ===== Babaha visual refresh: presentation only ===== */
+:root{--bg:#17110f;--card:#261c18;--line:#3b2b24;--tx:#fbf4eb;--mu:#b7a79a;--y:#ffc533;--r:#92251f}
+body{font-size:15px;line-height:1.5;background:radial-gradient(ellipse at 50% -12%,#392019 0%,var(--bg) 46%);padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+#app{max-width:600px;padding:0 17px 22px}
+.top{padding:18px 1px 13px;gap:12px}
+.brand{gap:9px}.lg{height:42px;width:42px;object-fit:contain;border-radius:12px;background:#2e211b;padding:3px}
+.logo{font-size:19px;letter-spacing:.35px}.tag{font-size:11px;letter-spacing:.2px}
+.top-actions{display:flex;align-items:center;gap:8px}.top-cart{position:relative;width:42px;height:42px;padding:0;border:1px solid var(--line);border-radius:14px;background:#281d18;color:var(--tx);display:grid;place-items:center}.top-cart svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}.top-cart b{position:absolute;right:-5px;top:-5px;background:var(--r);color:#fff;border-radius:20px;padding:1px 6px;font-size:10px}
+.pill{font-size:11px;padding:7px 10px;background:#211813;border-color:#49372d;white-space:nowrap}
+h2{font-size:20px;letter-spacing:-.35px;margin:25px 0 12px}h3{letter-spacing:-.2px}
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:190px;border-radius:23px;padding:23px 20px;margin:7px 0 15px;background:linear-gradient(115deg,#9a261f 0%,#721b18 58%,#421714 100%);box-shadow:0 12px 28px #0005;border:1px solid #b8493a}
+.hero:before{content:"";position:absolute;z-index:-1;width:220px;height:220px;border-radius:50%;right:-80px;top:-65px;background:radial-gradient(circle,#ffcb4c44 0 35%,#ffcb4c12 36% 60%,transparent 61%)}
+.hero:after{content:"";position:absolute;z-index:-1;right:-18px;bottom:-70px;width:210px;height:210px;border-radius:50%;border:1px solid #ffd36b33;box-shadow:0 0 0 18px #ffd36b0b,0 0 0 38px #ffd36b08}
+.hero h1{font-size:clamp(25px,6vw,32px);max-width:390px;line-height:1.08;letter-spacing:-.8px}.hero p{font-size:13px;max-width:330px;line-height:1.5;margin:10px 0 16px;color:#fff1e8}.hero button{border-radius:999px;padding:11px 17px;font-size:13px;box-shadow:0 4px 12px #0002}.hero .note{font-size:11px;margin-top:12px}
+.box{background:linear-gradient(145deg,#2b201b,#211815);border:1px solid #403027;border-radius:17px;padding:15px;margin-bottom:12px;box-shadow:0 5px 15px #00000012}
+.grid{gap:12px}.pc{border-radius:17px;background:linear-gradient(160deg,#2d211b,#211815);border-color:#44332a;box-shadow:0 5px 15px #0002;transition:transform .15s,border-color .15s}.pc:active{transform:scale(.985)}
+.ph{aspect-ratio:1.18/1;background:#33251e!important}.ph img{object-fit:cover;transition:transform .25s}.pc:active .ph img{transform:scale(1.025)}
+.pb{padding:11px 12px 13px;gap:5px}.pb>b{font-size:14px;line-height:1.3;min-height:36px}.pb small{font-size:11px;line-height:1.4;min-height:32px}.pr{font-size:15px;font-weight:800;letter-spacing:.1px}.pr s{font-size:11px;color:#9f9085!important;margin-right:3px}.sale{top:9px;left:9px;padding:4px 9px;font-size:10px;letter-spacing:.3px;box-shadow:0 3px 8px #0003}
+.chips{gap:7px;padding:2px 1px 7px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chips button{border-radius:999px;padding:9px 14px;font-size:12px;background:#281d18;border-color:#44332a}.chips button.on{box-shadow:0 4px 12px #ffc53325}
+button,.btn{border-radius:13px;font-weight:700;transition:filter .15s,transform .15s}button:active{transform:scale(.985)}.btn2{background:#2b201b;border-color:#46352b}.w{min-height:46px}
+input,textarea,select{background:#17110f;border-color:#49382e;border-radius:12px;padding:13px}label{font-size:12px;font-weight:600;letter-spacing:.1px}
+.two .c{border-radius:15px;background:#2b201b}.two .c.on{background:#34251d;border-color:var(--y);box-shadow:inset 0 0 0 1px var(--y)}
+.opt button{border-radius:999px}.opt button.on{background:#3a2b1c}
+nav{background:rgba(17,12,10,.96);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid #3b2b24;padding:9px 0 calc(9px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 24px #0003}
+nav button{min-width:0;flex:1;gap:4px;padding:5px 2px;font-size:10px;font-weight:600;letter-spacing:.05px;color:#9f9288}
+nav button.on{color:var(--y)}nav svg{width:21px;height:21px}nav b{right:calc(50% - 21px);top:-2px;border:2px solid #110c0a}
+.st{padding:8px 0 8px 17px;font-size:13px}.stars button{border-radius:10px}
+.sdesc{font-size:12px;line-height:1.5;margin:-5px 0 12px}.adv .it{padding:3px 0}.adv .ic{width:34px;height:34px;border-radius:11px;background:#3a2a20;display:grid;place-items:center;font-size:18px}
+.steps li{align-items:center}.steps li:before{width:28px;height:28px;box-shadow:0 3px 8px #ffc53322}
+/* Inner navigation for order history and tracking */
+.order-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px;background:#211713;border:1px solid var(--line);border-radius:14px;margin:12px 0 16px}
+.order-tabs button{background:transparent;color:var(--mu);border-radius:10px;padding:10px 8px;font-size:13px}
+.order-tabs button.on{background:var(--y);color:#1b1410;box-shadow:0 3px 10px #0002}
+@media(min-width:520px){#app{padding-left:20px;padding-right:20px}.grid{gap:14px}.pb{padding:13px 14px 15px}.pb>b{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
+
 </style></head><body><div id="app"></div><nav id="nav"></nav><div id="ov"></div><div id="rv"></div><div id="ts"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
@@ -87,11 +124,11 @@ draw();loadRV()}
 let S={v:'home',cat:'Semua',cart:[],M:null,C:{m:'delivery',pay:'cash',name:'',phone:'',addr:'',land:'',kec:'',note:'',time:'',proof:''},T:{no:'',ph:'',r:null,done:false},last:null};
 const P=id=>D.P.find(p=>p.id==id),unit=it=>P(it.pid).p+it.ex.reduce((s,i)=>s+EX[i][1],0),sub=()=>S.cart.reduce((s,it)=>s+unit(it)*it.q,0);
 const tot=()=>{const s=sub(),d=Math.round(s*D.disc/100),f=S.C.m=='delivery'?D.fee:0;return{s,d,f,t:s-d+f}};
-const go=v=>{S.v=v;draw();scrollTo(0,0);if(v=='hist')loadH()};
+const go=v=>{if(v=='hist'||v=='track'){S.orderTab=v;v='orders'}if(v=='orders'&&!S.orderTab)S.orderTab='hist';S.v=v;draw();scrollTo(0,0);if(v=='orders'&&S.orderTab=='hist')loadH()};
 function toast(m){const t=document.getElementById('ts');t.innerHTML='<div class="toast">'+esc(m)+'</div>';setTimeout(()=>t.innerHTML='',2600)}
 function card(p){return`<div class="pc ${p.on&&!p.out?'':'off'}" onclick="openP(${p.id})"><div class="ph" style="background:${col(p.c)}">${pic(p)}${isP(p)?'<span class="sale">PROMO</span>':''}</div><div class="pb"><b>${esc(p.n)}</b><small>${esc(p.d)}</small><span class="pr">${p.out?'Habis':(isP(p)?'<s class="mu">'+R(p.np)+'</s> ':'')+R(p.p)}</span></div></div>`}
 function nav(){const n=S.cart.reduce((s,i)=>s+i.q,0),el=document.getElementById('nav');el.style.display=S.v=='admin'?'none':'flex';
-el.innerHTML=[['home','Beranda'],['menu','Menu'],['cart','Keranjang'],['hist','Riwayat'],['track','Lacak']].map(([v,l])=>`<button class="${S.v==v||(v=='cart'&&['co','rev'].includes(S.v))?'on':''}" onclick="go('${v}')">${svg(v)}${l}${v=='cart'&&n?'<b>'+n+'</b>':''}</button>`).join('')}
+el.innerHTML=[['home','Beranda'],['menu','Menu'],['cart','Keranjang'],['orders','Pesanan']].map(([v,l])=>`<button class="${S.v==v||(['hist','track'].includes(S.v)&&v=='orders')||(v=='cart'&&['co','rev'].includes(S.v))?'on':''}" onclick="go('${v}')">${svg(v=='orders'?'hist':v)}${l}${v=='cart'&&n?'<b>'+n+'</b>':''}</button>`).join('')}
 function draw(){nav();const a=document.getElementById('app');a.innerHTML=V[S.v]();sheet();rvSheet()}
 function sheet(){const o=document.getElementById('ov'),M=S.M;if(!M){o.innerHTML='';return}const p=P(M.pid),u=p.p+M.ex.reduce((s,i)=>s+EX[i][1],0);
 o.innerHTML=`<div class="sheet" onclick="if(event.target==this){S.M=null;sheet()}"><div><div class="ph" style="background:${col(p.c)};border-radius:14px;aspect-ratio:4/3">${pic(p)}</div><h2 style="margin-top:12px">${esc(p.n)}</h2><div class="mu">${esc(p.d)}</div>
@@ -109,12 +146,12 @@ function delIt(i){S.cart.splice(i,1);draw()}
 function cq(i,d){S.cart[i].q=Math.max(1,S.cart[i].q+d);draw()}
 function lines(it){const p=P(it.pid);return esc(p.n)+(p.s?' · '+SP[it.sp]:'')+(it.ex.length?' · '+it.ex.map(i=>EX[i][0]).join(', '):'')+(it.note?' · Catatan: '+esc(it.note):'')}
 const V={};
-const IC={home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',menu:'<path d="M5 3v6a3 3 0 0 0 6 0V3M8 3v18M17 21V3c-2.5 1.5-3.5 4-3.5 7 0 1.5 1 2.5 3.5 3"/>',cart:'<path d="M6 7h12l1 13H5zM9 7a3 3 0 0 1 6 0"/>',hist:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/>',track:'<path d="M12 3 4 7v10l8 4 8-4V7zM4 7l8 4 8-4M12 11v10"/>'};
+const IC={orders:'<path d="M7 3h10l4 4v14H3V3zM7 3v5h10V3M7 13h10M7 17h7"/>',home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',menu:'<path d="M5 3v6a3 3 0 0 0 6 0V3M8 3v18M17 21V3c-2.5 1.5-3.5 4-3.5 7 0 1.5 1 2.5 3.5 3"/>',cart:'<path d="M6 7h12l1 13H5zM9 7a3 3 0 0 1 6 0"/>',hist:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/>',track:'<path d="M12 3 4 7v10l8 4 8-4V7zM4 7l8 4 8-4M12 11v10"/>'};
 const svg=k=>`<svg viewBox="0 0 24 24">${IC[k]}</svg>`;
 const logo=()=>`<img class="lg" src="${esc(D.site.brand.logo||'logo.png')}" alt="Babaha Kebab" onerror="this.style.display='none'">`;
 const pic=p=>p.img?'<img src="'+esc(p.img)+'" alt="" loading="lazy">':esc(p.n.replace(/^(Kebab|Burger|Hotdog|Maryam|Paket) /,'')[0]);
 const isP=p=>p.np&&p.np>p.p;
-const head=()=>`<div class="top"><div class="brand">${logo()}<div><div class="logo">BABAHA <b>KEBAB</b></div><div class="tag">${esc(D.site.brand.tag)}</div></div></div>${pill()}</div>`;
+const head=()=>{const n=S.cart.reduce((a,i)=>a+i.q,0);return`<div class="top"><div class="brand">${logo()}<div><div class="logo">BABAHA <b>KEBAB</b></div><div class="tag">${esc(D.site.brand.tag)}</div></div></div><div class="top-actions">${pill()}<button class="top-cart" aria-label="Buka keranjang" onclick="go('cart')">${svg('cart')}${n?`<b>${n}</b>`:''}</button></div></div>`};
 const grid=L=>'<div class="grid">'+L.map(card).join('')+'</div>';
 const sec=(t,L)=>L.length?`<h2>${t}</h2>${grid(L)}`:'';
 const menuBlock=h=>{const L=D.P.filter(p=>p.on&&(S.cat=='Semua'||p.c==S.cat)),sh=h?L.slice(0,6):L;
@@ -191,5 +228,6 @@ async function find(){const T=S.T;const r=await sb.rpc('track_order',{p_no:T.no.
 V.track=()=>{const T=S.T,o=T.r;let h=`<h2>Lacak pesanan</h2><label>Nomor pesanan</label><input value="${esc(T.no)}" oninput="S.T.no=this.value"><label>Nomor HP</label><input inputmode="tel" value="${esc(T.ph)}" oninput="S.T.ph=this.value"><button class="w" onclick="find()">Cek status</button>`;
 if(T.done&&!o)h+=`<div class="box mu" style="margin-top:12px">Pesanan tidak ditemukan. Periksa nomor pesanan dan nomor HP.</div>`;
 if(o){const flow=o.st==7?[0,7]:[0,1,2,3,o.c.m=='delivery'?5:4,6];h+=`<div class="box" style="margin-top:14px"><b>${o.no}</b> · ${R(o.total)}<div style="margin-top:10px">${flow.map(i=>`<div class="st ${i<o.st&&o.st!=7?'d':''} ${i==o.st?'n':''}">${ST[i]}</div>`).join('')}</div></div><div style="margin-top:12px">${rvBtn(o,'T')}</div>`}return h};
+V.orders=()=>`<h2 style="margin-top:8px">Pesanan Saya</h2><div class="order-tabs"><button class="${(S.orderTab||'hist')=='hist'?'on':''}" onclick="S.orderTab='hist';go('orders')">Riwayat</button><button class="${S.orderTab=='track'?'on':''}" onclick="S.orderTab='track';go('orders')">Lacak Pesanan</button></div>${S.orderTab=='track'?V.track():V.hist()}`;
 draw();load();setInterval(()=>document.querySelectorAll('.st-pill').forEach(e=>e.outerHTML=pill()),60000);
 </script></body></html>
